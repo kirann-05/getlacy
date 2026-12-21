@@ -1,6 +1,6 @@
 # Lacy
 
-> Lacy is a free notch app for MacBook. It turns the notch at the top of the screen into a small, springy pill: black while it's small, Liquid Glass when it opens. It shows what's playing, your calendar, a file shelf, quick AI questions, Pomodoro, Snake and a drawer of tools. Free, no account, for macOS 14 or later.
+> Lacy is a free notch app for MacBook. It turns the notch at the top of the screen into a small, springy pill: black while it's small, Liquid Glass when it opens. It shows what's playing, your calendar, a file shelf, quick AI questions, Pomodoro and a drawer of tools. Free, no account, for macOS 14 or later.
 
 ## Which Lacy to download
 
@@ -17,7 +17,6 @@
 - Pomodoro and a floating timer you can dock to the edge of the screen.
 - Pill Studio: choose Liquid Glass, clear glass or black, the tint and size, and what sits beside the notch; presets Minimal, Music, Deep Work and Maximal.
 - Volume and brightness HUDs, battery and AirPods alerts, a colour picker and other tools.
-- Snake, played in the notch.
 
 ## Good to know
 

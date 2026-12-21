@@ -1,0 +1,8 @@
+/* Lacy liquid surfaces (liquid.js). The canvas sits behind the element's content and above its CSS picture
+   (a ::before layer painted earlier in the same stacking context, or the element's own background).
+   The CSS picture is hidden only once the canvas has drawn (.has-liquid), so it stays as the fallback. */
+:where([data-liquid]){position:relative;isolation:isolate}
+.lacy-liquid{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;pointer-events:none;visibility:hidden}
+.has-liquid>.lacy-liquid{visibility:visible}
+[data-liquid].has-liquid{background-image:none!important}
+.dl.has-liquid::before,[data-liquid-layer=before].has-liquid::before{background-image:none!important}

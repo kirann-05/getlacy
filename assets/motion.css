@@ -1,0 +1,170 @@
+/* Lacy site motion. Springs with a slight overshoot, a halo that blooms after things land,
+   one breath on hover, and stillness at rest. Transform and opacity only.
+   Everything lives inside prefers-reduced-motion:no-preference, so reduced motion gets a still page.
+   Classes added by motion.js: html.lm (script running), .lm-pre / .lm-in (entering), .lm-nudge (menu pill). */
+
+:root{
+ /* brand spring: response .55 s, damping .62 (~8% overshoot) */
+ --lm-spring:cubic-bezier(.34,1.32,.5,1);--lm-spring-t:.9s;
+ /* notch opening: response .42 s, damping .70 */
+ --lm-notch:cubic-bezier(.3,1.22,.5,1);--lm-notch-t:.62s;
+ /* quick spring for hover and press */
+ --lm-quick:cubic-bezier(.34,1.32,.5,1);--lm-quick-t:.52s;
+ --lm-out:cubic-bezier(.22,1,.36,1)}
+@supports (animation-timing-function:linear(0,1)){:root{
+ --lm-spring:linear(0, .052, .179, .341, .51, .668, .803, .91, .988, 1.04, 1.07, 1.082, 1.082, 1.074, 1.062, 1.048, 1.034, 1.022, 1.012, 1.004, .999, .995, .994, .993, .993, .994, .995, .997, .998, .999, .999, 1, 1);
+ --lm-notch:linear(0, .041, .141, .272, .413, .549, .672, .777, .863, .929, .977, 1.01, 1.031, 1.042, 1.046, 1.045, 1.041, 1.035, 1.029, 1.022, 1.016, 1.011, 1.007, 1.004, 1.002, 1, .999, .998, .998, .998, .998, .998, 1);
+ --lm-quick:var(--lm-spring)}}
+
+@property --lm-dl{syntax:"<length>";inherits:true;initial-value:0px}
+
+@media (prefers-reduced-motion:no-preference){
+
+/* ---------- load: pure CSS so it starts with the first paint, ends at the resting state, and needs no script ---------- */
+@keyframes lm-rise{from{opacity:.35;translate:0 16px}to{opacity:1;translate:none}}
+@keyframes lm-land{0%{opacity:0;translate:0 22px;scale:.94}35%{opacity:1}100%{opacity:1;translate:none;scale:1}}
+@keyframes lm-fade{from{opacity:.35}to{opacity:1}}
+@keyframes lm-bloom{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+/* the icon's drop-shadow filter is held off while it moves, so a filtered element never animates;
+   it returns once the spring has settled, while the halo (which starts 120 ms after the icon lands) is still blooming */
+@keyframes lm-hold-filter{from,to{filter:none}}
+@keyframes lm-open{from{scale:.82 .45}to{scale:1 1}}
+
+.hero .icon{animation:lm-land var(--lm-spring-t) var(--lm-spring) 80ms both,lm-hold-filter .98s linear}
+.hero::before{transform-origin:50% 40%;animation:lm-bloom 1s var(--lm-out) .45s both}
+.hero h1{animation:lm-rise var(--lm-spring-t) var(--lm-spring) .2s both}
+.hero p.sub{animation:lm-rise var(--lm-spring-t) var(--lm-spring) .28s both}
+.hero .ctas{animation:lm-rise var(--lm-spring-t) var(--lm-spring) .36s both}
+.hero small{animation:lm-rise var(--lm-spring-t) var(--lm-spring) .43s both}
+.hint{animation:lm-fade .6s ease-out .7s both}
+.npill{transform-origin:50% 0;animation:lm-open var(--lm-notch-t) var(--lm-notch) 40ms both}
+
+/* menu pill: one soft spring nudge the first time the page scrolls */
+@keyframes lm-nudge{0%{scale:1 1}30%{scale:1.06 1.14;animation-timing-function:var(--lm-notch)}100%{scale:1 1}}
+.npill.lm-nudge{animation:lm-nudge var(--lm-notch-t) ease-out both}
+
+/* ---------- entering: elements below the first screen rise 20 px from .35 opacity (never 0) ---------- */
+.lm-pre{opacity:.35;translate:0 20px}
+.dl .icon.lm-pre{translate:0 16px;scale:.92}
+.lm-pre.lm-in{opacity:1;translate:none;scale:none;
+ transition:opacity .6s ease-out,translate var(--lm-spring-t) var(--lm-spring),scale var(--lm-spring-t) var(--lm-spring);
+ transition-delay:var(--lm-d,0ms)}
+
+/* scroll-linked layers (motion.js writes their transform) */
+html.lm .hero .wrap,html.lm .mac .screen,html.lm .mac .wall{will-change:transform}
+
+/* download band: the meadow moves to a pseudo layer so it can drift slower than the page */
+html.lm .dl{position:relative;isolation:isolate;overflow:hidden;background-image:none}
+html.lm .dl::before{content:"";position:absolute;inset:-64px 0;z-index:-1;pointer-events:none;
+ background:url(hero_wide.jpg) center 100%/cover no-repeat;translate:0 var(--lm-dl)}
+@media (max-width:860px){html.lm .dl::before{background-image:url(hero_tall.jpg)}}
+html.lm[data-theme=dark] .dl::before{background-image:url(night.jpg)}
+@media (prefers-color-scheme:dark){html.lm:not([data-theme=light]) .dl::before{background-image:url(night.jpg)}}
+@supports (animation-timeline:view()){
+ @keyframes lm-drift{from{transform:translateY(-48px)}to{transform:translateY(48px)}}
+ html.lm .dl::before{animation:lm-drift linear both;animation-timeline:view();animation-range:cover}
+}
+
+/* figures counting up keep a steady width */
+.fig b[data-count]{font-variant-numeric:tabular-nums}
+
+/* ---------- hover and press ---------- */
+@keyframes lm-breathe{0%{scale:1}45%{scale:1.03}100%{scale:1}}
+.btn{position:relative;isolation:isolate;transition:transform var(--lm-quick-t) var(--lm-quick)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,251,248,.14);opacity:0;transition:opacity .28s ease-out;pointer-events:none}
+.btn:active{transform:scale(.97);transition-duration:.12s;transition-timing-function:ease-out}
+
+@media (hover:hover){
+ .btn:hover::after{opacity:1}
+ .btn:hover{animation:lm-breathe .28s ease-out}
+ .card,.tile,.priv{transition:transform var(--lm-quick-t) var(--lm-quick)}
+ .card::after,.priv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 22px 54px -18px rgba(43,28,38,.22);opacity:0;transition:opacity .28s ease-out;pointer-events:none}
+ .card:hover,.tile:hover,.priv:hover{transform:translateY(-4px)}
+ .card:hover::after,.priv:hover::after{opacity:1}
+ /* a tile's little pill grows a touch out of its top edge, like the notch */
+ .tile .pv{transform-origin:50% 0;transition:transform var(--lm-quick-t) var(--lm-quick)}
+ .tile:hover .pv{transform:scale(1.03)}
+ .tile .go::after{transition:transform var(--lm-quick-t) var(--lm-quick)}
+ .tile:hover .go::after{transform:translate(3px,-3px)}
+ .mat{transition:transform var(--lm-quick-t) var(--lm-quick);transform-origin:50% 0}
+ .mat:hover{transform:scale(1.04)}
+ details summary::after{transition:rotate .5s var(--lm-quick)}
+ details summary:hover::after{scale:1.15}
+}
+/* press */
+.tile:active{transform:translateY(-2px) scale(.985);transition-duration:.12s;transition-timing-function:ease-out}
+.mat:active{transform:scale(.96);transition-duration:.12s;transition-timing-function:ease-out}
+.nd-tabs button{transition:color .22s ease,transform var(--lm-quick-t) var(--lm-quick)}
+.nd-tabs button:active{transform:scale(.95);transition-duration:.12s}
+html.lm details summary::after{transition:rotate .5s var(--lm-quick),scale .28s ease-out}
+html.lm details.lm-closing summary::after{rotate:0deg}
+
+/* ---------- middle of the page ---------- */
+/* section headings: words rise into place one after another (from .35 opacity, never hidden) */
+.lm-h .hw{display:inline-block}
+.lm-hpre .hw{opacity:.35;translate:0 .32em}
+.lm-hpre.lm-hin .hw{opacity:1;translate:none;
+ transition:opacity .5s ease-out,translate var(--lm-spring-t) var(--lm-spring);transition-delay:calc(var(--i,0) * 45ms)}
+/* statement: words brighten as it moves up the screen (motion.js toggles .lit) */
+.lm-say .sw{opacity:.35;transition:opacity .5s ease-out}
+.lm-say .sw.lit{opacity:1}
+/* the page description under the demo cross-fades in when the page changes */
+@keyframes lm-swap{from{opacity:.35;translate:0 6px}to{opacity:1;translate:none}}
+.desc.swap{animation:lm-swap .5s var(--lm-spring) both}
+/* the figure's flat CPU line draws out once, the first time it is on screen */
+@keyframes lm-draw{from{transform:scaleX(0)}to{transform:none}}
+.lm-wait:not(.is-played) .cpu .flat{transform:scaleX(0)}
+.is-played .cpu .flat{animation:lm-draw 1.4s var(--lm-out) .3s both}
+/* timer bar keeps pace with the ticking clock */
+html.lm .prog i{transition:transform 1s linear}
+
+/* previews ([data-live]): .lm-wait holds the starting pose until the element first comes on screen (.is-played);
+   each plays once, except the scrubber, which runs only while on screen (.is-live) and stops at the song's end */
+@keyframes lm-scrub{from{transform:scaleX(.39)}to{transform:scaleX(1)}}
+@keyframes lm-pop{from{opacity:.35;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes lm-dot{0%{transform:scale(.3)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes lm-drop{0%{opacity:.35;transform:translateY(-46px) rotate(-8deg) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes lm-type{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes lm-blink{50%{opacity:0}}
+@keyframes lm-grow{from{transform:scaleX(.6) scaleY(.8)}to{transform:none}}
+@keyframes lm-fill{from{transform:scaleX(.3)}to{transform:scaleX(.92)}}
+@keyframes lm-strike{from{transform:scale(0)}to{transform:none}}
+@keyframes lm-aside{from{opacity:1;transform:none}to{opacity:.45;transform:translateY(-1.5px)}}
+
+.lm-wait:not(.is-played) .pv-music .cv,.lm-wait:not(.is-played) .pv-cal .evs>span,.lm-wait:not(.is-played) .pv-tools span{opacity:.35;transform:translateY(6px) scale(.9)}
+.lm-wait:not(.is-played) .pv-cal .ev1::after{transform:scale(.3)}
+.lm-wait:not(.is-played) .pv-shelf .drop{opacity:.35;transform:translateY(-46px) rotate(-8deg) scale(.9)}
+.lm-wait:not(.is-played) .pv-ask .cover{transform:translateX(0)}
+.lm-wait:not(.is-played) .pv-live .pk{transform:scaleX(.6) scaleY(.8)}
+.lm-wait:not(.is-played) .pv-live .lvl{transform:scaleX(.3)}
+.lm-wait:not(.is-played) .ico .slash{transform:scale(0)}
+
+.is-played .pv-music .cv{animation:lm-pop var(--lm-spring-t) var(--lm-spring) both}
+.is-played .pv .bar span{animation:lm-scrub 131s linear .4s both;animation-play-state:paused}
+.is-played.is-live .pv .bar span{animation-play-state:running}
+.is-played .pv-cal .evs>span{animation:lm-pop var(--lm-spring-t) var(--lm-spring) both}
+.is-played .pv-cal .ev2{animation-delay:70ms}
+.is-played .pv-cal .ev1::after{animation:lm-dot .7s var(--lm-spring) .45s both}
+.is-played .pv-shelf .drop{animation:lm-drop .8s var(--lm-spring) .25s both}
+.is-played .pv-ask .cover{animation:lm-type 1.3s steps(26,end) .35s both}
+.is-played .pv-ask .cover::before{animation:lm-blink 1s steps(1) 1.7s 3}
+.pv-live .pk{transform-origin:50% 0}
+.is-played .pv-live .pk{animation:lm-grow var(--lm-notch-t) var(--lm-notch) both}
+.is-played .pv-live .lvl{animation:lm-fill 1.1s var(--lm-out) .35s both}
+.is-played .pv-tools span{animation:lm-pop var(--lm-spring-t) var(--lm-spring) both}
+.is-played .pv-tools span:nth-child(2){animation-delay:40ms}.is-played .pv-tools span:nth-child(3){animation-delay:80ms}
+.is-played .pv-tools span:nth-child(4){animation-delay:120ms}.is-played .pv-tools span:nth-child(5){animation-delay:160ms}
+.is-played .pv-tools span:nth-child(6){animation-delay:200ms}.is-played .pv-tools span:nth-child(7){animation-delay:240ms}
+.is-played .ico .slash{animation:lm-strike .55s var(--lm-spring) .3s both}
+.ico .hide{opacity:.45;transform:translateY(-1.5px)}
+.is-played .ico .hide{animation:lm-aside .6s var(--lm-out) .35s both}
+
+/* glassy washes drift slower than the page */
+@supports (animation-timeline:view()){
+ @keyframes lm-wash{from{translate:0 -44px}to{translate:0 44px}}
+ html.lm .glassy::before,html.lm .glassy::after{animation:lm-wash linear both;animation-timeline:view();animation-range:cover}
+}
+
+}/* end no-preference */
+
+@media print{.lm-pre{opacity:1!important;translate:none!important;scale:none!important}.lm-say .sw{opacity:1!important}}

@@ -70,6 +70,17 @@ p{margin:0}a{color:var(--accent)}img{max-width:100%;display:block}
 .npill:hover .mini,.npill:focus-within .mini{opacity:0}
 .npill:hover nav,.npill:focus-within nav{opacity:1;pointer-events:auto;transition-delay:.15s}
 .npill a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid #EE4F96;outline-offset:3px}
+/* ambient sound switch (sound.js); off until the visitor turns it on */
+.sound-btn{all:unset;box-sizing:border-box;position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(23,21,26,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F6EEE4;font:500 14px Inter,system-ui;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,251,248,.12)}
+.sound-btn:focus-visible{outline:2px solid #EE4F96;outline-offset:3px}
+.sound-btn .state{color:rgba(246,238,228,.6)}
+.sound-btn[aria-pressed=true] .state{color:#EE4F96}
+.sound-btn .bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.sound-btn .bars i{display:block;width:2px;height:4px;border-radius:1px;background:currentColor;transform-origin:bottom}
+.sound-btn[aria-pressed=true] .bars i{animation:sb 1.1s ease-in-out infinite alternate}
+.sound-btn[aria-pressed=true] .bars i:nth-child(2){animation-delay:-.4s}.sound-btn[aria-pressed=true] .bars i:nth-child(3){animation-delay:-.75s}.sound-btn[aria-pressed=true] .bars i:nth-child(4){animation-delay:-.2s}
+@keyframes sb{from{transform:scaleY(1)}to{transform:scaleY(2.8)}}
+@media (prefers-reduced-motion:reduce){.sound-btn[aria-pressed=true] .bars i{animation:none;transform:scaleY(2)}}
 /* Pill Studio drives the nav notch: data-mat on .npill (glass, clear, black) */
 .npill{transition:width .5s cubic-bezier(.3,1.32,.5,1),height .5s cubic-bezier(.3,1.32,.5,1),background-color .35s ease-out,box-shadow .35s ease-out}
 .npill[data-mat=glass]{background:linear-gradient(180deg,#000 0,#000 22%,rgba(38,28,36,.80) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,251,248,.18),inset 0 0 18px rgba(226,180,198,.12)}
@@ -313,6 +324,7 @@ footer img{height:32px;width:auto}
 </style>
 </head>
 <body>
+<button type="button" class="sound-btn" aria-pressed="true" aria-label="Ambient sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Sound <span class="state">on</span></button>
 <div class="npill" data-mat="glass"><span class="matname" aria-live="polite"></span><img class="mini" src="assets/wordmark_letters_reversed.svg" alt="Lacy menu"><nav aria-label="Site"><a href="#features">Features</a><a href="#new">What's new</a><a href="#privacy">Privacy</a><a href="#faq">Help</a><a class="get" href="#download">Get Lacy</a></nav></div>
 
 <header class="hero"><div class="hero-pin">
@@ -480,6 +492,7 @@ footer img{height:32px;width:auto}
 <script src="assets/hero.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/liquid.js"></script>
+<script src="assets/sound.js"></script>
 <script>
 {
 const D=['The cover leads and its colour tints the glass. Pause, and the cover eases back.',
@@ -497,6 +510,7 @@ const api=(window.LacyNotch?LacyNotch:()=>({show(){},close(){}}))(demo,{tabsEl:d
   cur=i;const t=i>=0?D[i]:D0;
   if(desc.textContent!==t){desc.textContent=t;desc.classList.remove('swap');void desc.offsetWidth;desc.classList.add('swap')}
   tiles.forEach(t=>t.classList.toggle('is-current',+t.dataset.page===i));
+  if(window.LacySound&&i>=0)LacySound.chime();
 }});
 /* a bento tile shows its page in the demo, and brings the screen into view when it is mostly off screen */
 const still=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};

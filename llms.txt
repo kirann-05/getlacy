@@ -24,7 +24,7 @@
 - Privacy: the app collects nothing and has no analytics. It looks up sharper album covers and, if turned on, lyrics from LRCLIB using the song's title and artist.
 - Performance: idles at 0.0% CPU and about 25 MB of memory.
 - Full screen: the notch turns invisible over full-screen apps until you point at it.
-- First launch: Lacy isn't notarized by Apple yet. Right-click Lacy in Applications, choose Open, then Open again.
+- First launch: Lacy isn't notarized by Apple yet. Press Done, then open System Settings, Privacy & Security, scroll to the bottom and press Open Anyway, twice. On macOS 14, right-click Lacy and choose Open instead.
 - Updates arrive inside the app.
 
 ## Links

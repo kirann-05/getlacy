@@ -29,5 +29,5 @@
 
 ## Links
 
-- [Website](https://kirann-05.github.io/getlacy/)
+- [Website](https://getlacy.app/)
 - [Releases](https://github.com/kirann-05/lacy-releases/releases)

@@ -146,7 +146,7 @@
     }
 
     function paint() {
-      btn.setAttribute('aria-pressed', wanted ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', wanted ? 'true' : 'false'); btn.setAttribute('aria-label', wanted ? 'Sound on' : 'Sound off');
       var s = btn.querySelector('.state'); if (s) s.textContent = wanted ? 'on' : 'off';
     }
 

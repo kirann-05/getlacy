@@ -9,7 +9,7 @@
 
 ## Features
 
-- Now playing: artwork, a waveform and playback controls in the notch, for any music or video app.
+- Now playing: artwork, a waveform and playback controls in the notch, for Spotify, Apple Music, YouTube in the browser and podcast apps.
 - Lock screen player: a see-through glass card with play, pause and skip while the Mac is locked; tap the cover for a full-screen player with synced lyrics.
 - Calendar: upcoming events at a glance.
 - File shelf: drag files up to the notch to hold them, then drag them out again.
@@ -21,7 +21,7 @@
 ## Good to know
 
 - Price: free. No account.
-- Privacy: the app collects nothing and has no analytics. It looks up sharper album covers and, if turned on, lyrics from LRCLIB using the song's title and artist.
+- Privacy: the app collects nothing and has no analytics. Calendar and clipboard data stay on the Mac. It goes online to find album covers (Apple's music catalogue, Spotify, YouTube), for lyrics from LRCLIB if you turn them on, to send an Ask question to the AI you picked (its icon comes from Google), to download calendars you added by link, and to check GitHub for updates.
 - Performance: idles at 0.0% CPU and about 25 MB of memory.
 - Full screen: the notch turns invisible over full-screen apps until you point at it.
 - First launch: Lacy isn't notarized by Apple yet. Press Done, then open System Settings, Privacy & Security, scroll to the bottom and press Open Anyway, twice. On macOS 14, right-click Lacy and choose Open instead.

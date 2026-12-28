@@ -822,7 +822,7 @@
       close({ instant: true, rest: true });
       if (opt.auto !== false) { autoOn = true; stepI = 1; autoT = setTimeout(runStep, 1800); }
     }
-    return { show: function (i) { stopAuto(); show(i); }, close: function () { stopAuto(); close(); }, pages: P, icon: icon, isOpen: function () { return !!view; } };
+    return { show: function (i) { stopAuto(); show(i); }, close: function (o) { stopAuto(); close(o); }, pages: P, icon: icon, isOpen: function () { return !!view; } };
   }
 
   W.LacyNotch = function (root, opt) {

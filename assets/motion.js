@@ -4,7 +4,7 @@
    - figures count up once; FAQ rows open and close smoothly; the menu pill nudges on the first scroll
    - middle of the page: section headings rise word by word, the statement brightens word by word with scroll,
      the demo's Mac screen settles from a slight tilt on a spring while its wallpaper drifts slower than the frame,
-     bento previews, privacy icons and the Focus timer play only while on screen ([data-live]: is-live / is-played)
+     privacy icons play only while on screen ([data-live]: is-live / is-played)
    The hero load sequence, hover and press live in motion.css. Reduced motion: nothing here runs.
    With the 3D scroll hero on (html.m3d), hero.js owns the hero's scroll motion and this file leaves it alone. */
 (function () {
@@ -254,36 +254,15 @@
     });
   }
 
-  /* ---------------- live: previews, icons and the timer run only while on screen ---------------- */
+  /* ---------------- live: icons run only while on screen ---------------- */
 
-  var timers = [];
   function setupLive() {
     var els = all('[data-live]');
     if (!els.length) return;
     function set(el, on) {
       if (on) el.classList.add('is-played');
       el.classList.toggle('is-live', on);
-      timers.forEach(function (t) { if (t.card === el) t.run(on); });
     }
-    all('[data-timer]').forEach(function (card) {
-      var tEl = card.querySelector('.timer'), bar = card.querySelector('.prog i');
-      if (!tEl) return;
-      var rem = parseInt(tEl.getAttribute('data-rem'), 10), round = parseInt(tEl.getAttribute('data-round'), 10) || 1500;
-      if (!isFinite(rem)) return;
-      var iv = 0;
-      function paint() {
-        tEl.textContent = Math.floor(rem / 60) + ':' + String(rem % 60).padStart(2, '0');
-        if (bar) bar.style.transform = 'scaleX(' + (1 - rem / round).toFixed(4) + ')';
-      }
-      timers.push({ card: card, run: function (on) {
-        clearInterval(iv); iv = 0;
-        if (on && rem > 0) iv = setInterval(function () {
-          if (document.hidden) return;
-          rem -= 1; paint();
-          if (rem <= 0) { clearInterval(iv); iv = 0; }
-        }, 1000);
-      } });
-    });
     if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('is-played'); }); return; }
     els.forEach(function (el) { el.classList.add('lm-wait'); });
     var ob = new IntersectionObserver(function (entries) {

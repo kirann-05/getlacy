@@ -3,15 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-/* the 3D scroll hero is used only with WebGL2, ES modules and motion welcome; hero.js undoes it if the scene can't start */
-(function(){try{var d=document.documentElement,m=window.matchMedia;if(m&&m('(prefers-reduced-motion: reduce)').matches)return;if(!('noModule' in HTMLScriptElement.prototype)||!window.WebGL2RenderingContext)return;d.classList.add('m3d-live')}catch(e){}})();
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<title>Lacy: free notch app for MacBook · Your notch, alive</title>
+<meta name="description" content="Lacy is a free notch app for MacBook: music controls, calendar, a file shelf, AI questions and a focus timer in your notch. For macOS 14 or later. No account.">
 <meta name="theme-color" content="#FFFBF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17151A" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://getlacy.app/">
-<meta name="description" content="Lacy is a free notch app for MacBook: music controls, calendar, a file shelf, AI questions and a focus timer in your notch. For macOS 14 or later. No account.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lacy">
@@ -28,528 +24,141 @@
 <meta name="twitter:description" content="Turn your MacBook's notch into a Liquid Glass pill for music, lyrics on the lock screen, your calendar, a file shelf, a focus timer and more. Free for macOS 14+.">
 <meta name="twitter:image" content="https://getlacy.app/assets/og.jpg">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Lacy summary for AI assistants">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://getlacy.app/#website", "url": "https://getlacy.app/", "name": "Lacy", "description": "Lacy, a free notch app for MacBook", "inLanguage": "en", "publisher": {"@id": "https://getlacy.app/#org"}}, {"@type": "Organization", "@id": "https://getlacy.app/#org", "name": "Lacy", "url": "https://getlacy.app/", "logo": "https://getlacy.app/assets/apple-touch-icon.png", "sameAs": ["https://github.com/kirann-05/lacy-releases"]}, {"@type": "SoftwareApplication", "@id": "https://getlacy.app/#app", "name": "Lacy", "alternateName": ["Lacy notch app", "Lacy for Mac"], "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "description": "Lacy is a free notch app for MacBook. It turns the notch into a Liquid Glass pill for now playing music, your calendar, a file shelf, quick AI questions, a focus timer and handy tools, with Pill Studio to make it yours and a full-screen player with synced lyrics on the lock screen.", "url": "https://getlacy.app/", "image": "https://getlacy.app/assets/og.jpg", "screenshot": "https://getlacy.app/assets/og.jpg", "downloadUrl": "https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg", "softwareVersion": "2.0", "isAccessibleForFree": true, "featureList": ["Now playing music controls in the MacBook notch", "Lock screen music player with synced lyrics", "Calendar and upcoming events", "File shelf for drag and drop", "Quick AI questions", "Pomodoro and a floating timer", "Pill Studio to customise the look", "Volume and brightness HUD"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://getlacy.app/#org"}, "fileSize": "5 MB", "softwareRequirements": "macOS 14 or later, Apple silicon or Intel", "releaseNotes": "https://github.com/kirann-05/lacy-releases/releases"}, {"@type": "FAQPage", "@id": "https://getlacy.app/#faq", "mainEntity": [{"@type": "Question", "name": "What is Lacy?", "acceptedAnswer": {"@type": "Answer", "text": "Lacy is a free notch app for MacBook. It turns the notch into a small pill for what’s playing, your calendar, a shelf for files, quick AI questions, a focus timer and tools. It opens when you point at it and stays out of the way when you don’t."}}, {"@type": "Question", "name": "What can the MacBook notch do?", "acceptedAnswer": {"@type": "Answer", "text": "On its own, it only makes room for the camera. With Lacy, the notch can control your music, show your next event, hold files while you move them, take a quick question for an AI, run a timer and show battery and AirPods alerts."}}, {"@type": "Question", "name": "Which Macs does Lacy run on?", "acceptedAnswer": {"@type": "Answer", "text": "Lacy runs on any Mac with macOS 14 or later. Lacy 2.0 is for MacBooks with a notch, the 2026 MacBook Pro included. Every other Mac gets Lacy 1.1, which draws its own pill under the menu bar."}}, {"@type": "Question", "name": "Is Lacy free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Lacy is free, and you don’t need an account."}}, {"@type": "Question", "name": "Does Lacy work with Spotify and Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lacy shows and controls what’s playing in Spotify, Apple Music, YouTube in the browser and podcast apps."}}, {"@type": "Question", "name": "macOS says “Lacy Not Opened”. Help?", "acceptedAnswer": {"@type": "Answer", "text": "That’s expected, because Lacy isn’t notarized by Apple yet. Press Done, then open System Settings, choose Privacy & Security, scroll to the bottom and press Open Anyway, then Open Anyway again in the box that appears. On macOS 14 you can right-click Lacy and choose Open instead."}}, {"@type": "Question", "name": "Will Lacy slow my Mac down?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lacy idles at 0.0% CPU and about 25 MB of memory."}}, {"@type": "Question", "name": "Does Lacy hide in full screen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Over full-screen apps Lacy turns invisible and lets clicks through until you point right at the notch. It also steps aside while you’re in the app that’s playing."}}, {"@type": "Question", "name": "Does Lacy work on the lock screen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. While your Mac is locked, a see-through glass card shows what's playing, with play, pause and skip. Tap the cover for a full-screen player with synced lyrics. Space plays and pauses, the arrow keys skip. Prefer frosted? Pick Match System in Settings."}}, {"@type": "Question", "name": "Can I change how Lacy looks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pill Studio sets what the open pill is made of (Liquid Glass, clear glass or black), its tint and size, and what sits beside the notch. Start from a preset (Minimal, Music, Deep Work, Maximal), or save your own look and share it as a file. The Extensions library turns each feature on or off."}}, {"@type": "Question", "name": "Can Lacy hide from screenshots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lacy can hide from screenshots and screen sharing. It’s a setting you turn on."}}, {"@type": "Question", "name": "What does Lacy collect?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. Lacy has no account and no analytics. It goes online to find covers (the song’s title and artist go to Apple’s music catalogue, a Spotify track’s ID to Spotify, a video’s ID to YouTube), for lyrics from LRCLIB if you turn them on, for the AI icons in Ask (from Google), for calendars you add by link, and to check GitHub for updates. What you type in Ask goes to the AI you picked."}}]}]}</script>
-<title>Lacy: free notch app for MacBook · Your notch, alive</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://getlacy.app/#website", "url": "https://getlacy.app/", "name": "Lacy", "description": "Lacy, a free notch app for MacBook", "inLanguage": "en", "publisher": {"@id": "https://getlacy.app/#org"}}, {"@type": "Organization", "@id": "https://getlacy.app/#org", "name": "Lacy", "url": "https://getlacy.app/", "logo": "https://getlacy.app/assets/apple-touch-icon.png", "sameAs": ["https://github.com/kirann-05/lacy-releases"]}, {"@type": "SoftwareApplication", "@id": "https://getlacy.app/#app", "name": "Lacy", "alternateName": ["Lacy notch app", "Lacy for Mac"], "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "description": "Lacy is a free notch app for MacBook. It turns the notch into a Liquid Glass pill for now playing music, your calendar, a file shelf, quick AI questions, a focus timer and handy tools, with Pill Studio to make it yours and a full-screen player with synced lyrics on the lock screen.", "url": "https://getlacy.app/", "image": "https://getlacy.app/assets/og.jpg", "screenshot": "https://getlacy.app/assets/og.jpg", "downloadUrl": "https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg", "softwareVersion": "2.1", "isAccessibleForFree": true, "featureList": ["Now playing music controls in the MacBook notch", "Lock screen music player with synced lyrics", "Calendar and upcoming events", "File shelf for drag and drop", "Quick AI questions", "Pomodoro and a floating timer", "Pill Studio to customise the look", "Volume and brightness HUD"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://getlacy.app/#org"}, "fileSize": "15 MB", "softwareRequirements": "macOS 14 or later, Apple silicon or Intel", "releaseNotes": "https://github.com/kirann-05/lacy-releases/releases"}, {"@type": "FAQPage", "@id": "https://getlacy.app/#faq", "mainEntity": [{"@type": "Question", "name": "What is Lacy?", "acceptedAnswer": {"@type": "Answer", "text": "Lacy is a free notch app for MacBook. It turns the notch into a small pill for what’s playing, your calendar, a shelf for files, quick AI questions, a focus timer and tools. It opens when you point at it and stays out of the way when you don’t."}}, {"@type": "Question", "name": "What can the MacBook notch do?", "acceptedAnswer": {"@type": "Answer", "text": "On its own, it only makes room for the camera. With Lacy, the notch can control your music, show your next event, hold files while you move them, take a quick question for an AI, run a timer and show battery and AirPods alerts."}}, {"@type": "Question", "name": "Which Macs does Lacy run on?", "acceptedAnswer": {"@type": "Answer", "text": "Lacy runs on any Mac with macOS 14 or later. MacBooks with a notch get the full Lacy, the 2026 MacBook Pro included. Every other Mac gets Lacy 1.1, which draws its own pill under the menu bar."}}, {"@type": "Question", "name": "Is Lacy free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Lacy is free, and you don’t need an account."}}, {"@type": "Question", "name": "Does Lacy work with Spotify and Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lacy shows and controls what’s playing in Spotify, Apple Music, YouTube in the browser and podcast apps."}}, {"@type": "Question", "name": "macOS says “Lacy Not Opened”. Help?", "acceptedAnswer": {"@type": "Answer", "text": "That’s expected, because Lacy isn’t notarized by Apple yet. Press Done, then open System Settings, choose Privacy & Security, scroll to the bottom and press Open Anyway, then Open Anyway again. The steps are drawn at the end of this page. On macOS 14 you can right-click Lacy and choose Open instead."}}, {"@type": "Question", "name": "Will Lacy slow my Mac down?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lacy idles at 0.0% CPU and about 40 MB of memory."}}, {"@type": "Question", "name": "Does Lacy hide in full screen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Over full-screen apps Lacy turns invisible and lets clicks through until you point right at the notch. It also steps aside while you’re in the app that’s playing."}}, {"@type": "Question", "name": "Does Lacy work on the lock screen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. While your Mac is locked, a glass card shows what’s playing, with play, pause and skip. Tap the cover for a full-screen player with synced lyrics. Space plays and pauses, the arrow keys skip."}}, {"@type": "Question", "name": "Can I change how Lacy looks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pill Studio sets what the open pill is made of, its tint and size, and what sits beside the notch. Start from a preset, or save your own look and share it as a file."}}, {"@type": "Question", "name": "Can Lacy hide from screenshots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lacy can hide from screenshots and screen sharing. It’s a setting you turn on."}}]}]}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <link rel="stylesheet" href="assets/notch.css">
 <link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/liquid.css">
-<style>
-/* Light = Paper (Moon, Cream, Ink, Rose Deep). Dark = Night (Ink, Cream, Lacy Rose). Follows the Mac's appearance. */
-:root{color-scheme:light dark;
- --bg:light-dark(#FFFBF8,#17151A);--panel:light-dark(#F6EEE4,rgba(246,238,228,.05));--text:light-dark(#17151A,#F6EEE4);--head:light-dark(#17151A,#FFFBF8);
- --soft:light-dark(rgba(23,21,26,.66),rgba(246,238,228,.66));--line:light-dark(rgba(23,21,26,.12),rgba(246,238,228,.12));
- --accent:light-dark(#B8306F,#EE4F96);--btn:light-dark(#17151A,#EE4F96);--btn-ink:light-dark(#FFFBF8,#17151A);--ghost:light-dark(rgba(23,21,26,.06),rgba(246,238,228,.08));
- --halo:light-dark(rgba(226,180,198,.42),rgba(226,180,198,.30));
- --stage:light-dark(#F6EEE4,#000);--tab:light-dark(rgba(23,21,26,.06),rgba(246,238,228,.08));--tab-on:light-dark(#17151A,#EE4F96);--tab-on-ink:light-dark(#FFFBF8,#17151A);
- --night:0;--wm-light:block;--wm-dark:none}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--night:1;--wm-light:none;--wm-dark:block}}
-:root[data-theme=dark]{--night:1;--wm-light:none;--wm-dark:block}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-variation-settings:"opsz" 32;font-weight:600;letter-spacing:-.015em;line-height:1.05;margin:0;color:var(--head)}
-h1{font-size:clamp(44px,7vw,88px)}h2{font-size:clamp(32px,4.2vw,52px)}h3{font-size:19px;line-height:1.25}
-p{margin:0}a{color:var(--accent)}img{max-width:100%;display:block}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(64px,9vw,136px)}
-.wl{display:var(--wm-light)}.wd{display:var(--wm-dark)}
-/* the site menu is a notch pill */
-.npill{position:fixed;top:0;left:50%;translate:-50% 0;z-index:9;height:34px;width:200px;background:#000;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .5s cubic-bezier(.3,1.32,.5,1),height .5s cubic-bezier(.3,1.32,.5,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.npill .mini{height:16px;width:auto;transition:opacity .2s}
-.npill nav{display:flex;gap:22px;align-items:center;position:absolute;opacity:0;pointer-events:none;transition:opacity .2s}
-.npill nav a{color:#F6EEE4;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
-.npill nav a.get{color:#EE4F96;font-weight:600}
-.npill:hover,.npill:focus-within{width:min(520px,96vw);height:52px}
-.npill:hover .mini,.npill:focus-within .mini{opacity:0}
-.npill:hover nav,.npill:focus-within nav{opacity:1;pointer-events:auto;transition-delay:.15s}
-.npill a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid #EE4F96;outline-offset:3px}
-/* ambient sound switch (sound.js); off until the visitor turns it on */
-.sound-btn{all:unset;box-sizing:border-box;position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(23,21,26,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F6EEE4;font:500 14px Inter,system-ui;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,251,248,.12)}
-.sound-btn:focus-visible{outline:2px solid #EE4F96;outline-offset:3px}
-.sound-btn .state{color:rgba(246,238,228,.6)}
-.sound-btn[aria-pressed=true] .state{color:#EE4F96}
-.sound-btn .bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.sound-btn .bars i{display:block;width:2px;height:4px;border-radius:1px;background:currentColor;transform-origin:bottom}
-.sound-btn[aria-pressed=true] .bars i{animation:sb 1.1s ease-in-out infinite alternate}
-.sound-btn[aria-pressed=true] .bars i:nth-child(2){animation-delay:-.4s}.sound-btn[aria-pressed=true] .bars i:nth-child(3){animation-delay:-.75s}.sound-btn[aria-pressed=true] .bars i:nth-child(4){animation-delay:-.2s}
-@keyframes sb{from{transform:scaleY(1)}to{transform:scaleY(2.8)}}
-@media (prefers-reduced-motion:reduce){.sound-btn[aria-pressed=true] .bars i{animation:none;transform:scaleY(2)}}
-/* Pill Studio drives the nav notch: data-mat on .npill (glass, clear, black) */
-.npill{transition:width .5s cubic-bezier(.3,1.32,.5,1),height .5s cubic-bezier(.3,1.32,.5,1),background-color .35s ease-out,box-shadow .35s ease-out}
-.npill[data-mat=glass]{background:linear-gradient(180deg,#000 0,#000 22%,rgba(38,28,36,.80) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,251,248,.18),inset 0 0 18px rgba(226,180,198,.12)}
-.npill[data-mat=clear]{background:linear-gradient(180deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.92) 18%,rgba(23,21,26,.52) 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.14),inset 0 0 0 1px rgba(255,251,248,.16)}
-.npill[data-mat=black]{background:#000}
-.npill .matname{position:absolute;opacity:0;font:600 13px Inter,system-ui;color:#F6EEE4;white-space:nowrap;transition:opacity .2s;pointer-events:none}
-.npill.show-mat{width:250px;height:40px}
-.npill.show-mat .mini{opacity:0}
-.npill.show-mat .matname{opacity:1;transition-delay:.12s}
-.npill.show-mat:hover .matname,.npill.show-mat:focus-within .matname{opacity:0;transition-delay:0s}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 Inter,system-ui;text-decoration:none;cursor:pointer;border:0}
-.btn.main{background:var(--btn);color:var(--btn-ink)}
-.btn.ghost{background:var(--ghost);color:var(--text)}
-/* hero: the 3D meadow (meadow3d.js) over the CSS meadow images, which stay as the fallback */
-.hero{text-align:center;position:relative;overflow:clip;isolation:isolate}
-.hero-pin{position:relative;padding:clamp(96px,12vw,150px) 0 clamp(80px,10vw,140px)}
-.hero .bgimg{position:absolute;inset:0;z-index:-2;transition:opacity .7s ease-out}
-.hero .bgimg i{position:absolute;inset:0;background:center bottom/cover no-repeat}
-.hero .bgimg .day{background-image:url(assets/hero_wide.jpg);opacity:calc(1 - var(--night))}
-.hero .bgimg .day::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#FFFBF8 0%,rgba(255,251,248,.72) 22%,rgba(255,251,248,.18) 52%,rgba(255,251,248,0) 70%,rgba(255,251,248,.25) 90%,#FFFBF8 100%)}
-.hero .bgimg .nite{background-image:url(assets/night.jpg);opacity:calc(var(--night)*.62)}
-.hero .bgimg .nite::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#17151A 0%,rgba(23,21,26,.55) 30%,rgba(23,21,26,0) 60%,rgba(23,21,26,.35) 85%,#17151A 100%)}
-@media (max-width:860px){.hero .bgimg .day{background-image:url(assets/hero_tall.jpg)}}
-.hero::before{content:"";position:absolute;left:50%;top:clamp(60px,8vw,110px);width:min(900px,140vw);aspect-ratio:1;translate:-50% 0;z-index:-1;background:radial-gradient(closest-side,var(--halo),transparent 72%);pointer-events:none}
-.hero canvas.meadow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;opacity:0;transition:opacity .7s ease-out;pointer-events:none}
-.hero .topfade{position:absolute;inset:0 0 auto;height:18%;z-index:-1;background:linear-gradient(var(--bg),transparent);opacity:0;transition:opacity .7s ease-out;pointer-events:none}
-.hero .wash{position:absolute;inset:0;z-index:2;background:var(--bg);opacity:0;pointer-events:none}
-.hero.is-3d canvas.meadow{opacity:1}
-.hero.is-3d .topfade{opacity:.7}
-.hero.is-3d .bgimg{opacity:0}
-.hero.is-3d::before{opacity:0}
-.hero .icon{width:min(220px,46vw);margin:0 auto 34px;filter:drop-shadow(0 30px 60px rgba(226,180,198,.28))}
-.hero p.sub{max-width:32em;margin:22px auto 30px;font-size:clamp(18px,1.7vw,21px);color:var(--soft)}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero small{display:block;margin-top:16px;font-size:14px;color:var(--soft)}
-.hint{font-size:14px;color:var(--soft);margin-top:56px}
-.hero-b{display:none}
-.hero-b h2{font-size:clamp(34px,5vw,64px);line-height:1.08}
-.hero-b p.sub{margin:18px auto 0}
-.hero-b .hint{margin-top:36px}
-/* the 3D meadow fills one screen; the old scroll fly-through (html.m3d) is kept but switched off */
-html.m3d-live .hero-pin{min-height:min(100vh,980px);min-height:min(100svh,980px);display:grid;place-items:center}
-html.m3d .hero{height:240vh;height:240svh;overflow:visible}
-html.m3d .hero::before{display:none}
-html.m3d .hero-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:grid;place-items:center;overflow:hidden}
-html.m3d .hero-a,html.m3d .hero-b{grid-area:1/1;will-change:opacity,transform}
-html.m3d .hero-a{padding-top:40px}
-html.m3d .hero-b{display:block;align-self:start;margin-top:max(84px,15svh);opacity:0;visibility:hidden}
-html.m3d .hero .icon{width:min(220px,46vw,24svh);margin-bottom:min(34px,3.6svh)}
-html.m3d-live .hero .btn.ghost{background:light-dark(rgba(255,251,248,.62),rgba(23,21,26,.45));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-/* ===== the middle: statement, notch demo on a Mac screen, bento, figures, 2.0, privacy, FAQ ===== */
-.mid{display:block}
-.mid .band{padding-block:clamp(52px,7vw,112px)}
-.sec-head{max-width:46em}
-.sec-head.center{text-align:center;margin-inline:auto}
-.eyebrow{font:600 15px/1.2 Inter,system-ui;color:var(--soft);margin-bottom:12px;letter-spacing:0}
-.lede{color:var(--soft);font-size:clamp(17px,1.5vw,19px);margin-top:16px;max-width:34em}
-.center .lede{margin-inline:auto}
-/* statement band */
-.mid .say-band{padding-block:clamp(72px,11vw,160px) clamp(24px,4vw,56px)}
-.say{font:600 clamp(30px,4.6vw,58px)/1.12 Inter,system-ui;font-variation-settings:"opsz" 32;letter-spacing:-.02em;color:var(--head);max-width:17em;margin-inline:auto;text-align:center;text-wrap:balance}
-/* the Mac */
-.mid .feat{padding-bottom:0;overflow-x:clip}
-.showcase{margin-top:clamp(36px,5vw,64px)}
-.mac{position:relative;max-width:1000px;margin-inline:auto;perspective:1800px;perspective-origin:50% 100%;isolation:isolate}
-.mac::before{content:"";position:absolute;left:50%;top:40%;width:130%;aspect-ratio:2/1;translate:-50% -50%;z-index:-2;pointer-events:none;background:radial-gradient(closest-side,var(--halo),transparent 74%)}
-.mac::after{content:"";position:absolute;left:4%;right:4%;bottom:-34px;height:56px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,light-dark(rgba(43,28,38,.34),rgba(0,0,0,.7)),transparent)}
-.screen{--bz:clamp(7px,1.1vw,13px);position:relative;aspect-ratio:16/10;background:#000;border:var(--bz) solid #000;border-bottom-width:calc(var(--bz) * 1.5);border-radius:clamp(14px,2vw,24px) clamp(14px,2vw,24px) 6px 6px;overflow:hidden;transform-origin:50% 100%;container-type:inline-size;
- box-shadow:0 0 0 1px light-dark(rgba(23,21,26,.18),rgba(246,238,228,.10)),0 50px 90px -40px light-dark(rgba(43,28,38,.55),rgba(0,0,0,.9)),0 22px 40px -26px light-dark(rgba(43,28,38,.4),rgba(0,0,0,.8))}
-@media (max-width:620px){.screen{aspect-ratio:4/3}}
-.wall{position:absolute;inset:-48px 0;z-index:0;isolation:isolate;background:#E2B4C6 url(assets/hero_wide.jpg) center bottom/cover no-repeat}
-:root[data-theme=dark] .wall{background-color:#17151A;background-image:url(assets/night.jpg)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background-color:#17151A;background-image:url(assets/night.jpg)}}
-.menubar{--k:var(--nd-k,.9);position:absolute;left:0;right:0;top:0;z-index:1;height:calc(var(--k) * 33px);display:flex;align-items:center;justify-content:space-between;padding-inline:calc(var(--k) * 10px);
- font:500 12px/1 Inter,system-ui;font-size:calc(var(--k) * 13px);letter-spacing:-.08px;color:light-dark(rgba(0,0,0,.86),rgba(246,238,228,.92));background:light-dark(rgba(255,251,248,.5),rgba(23,21,26,.5));pointer-events:none;white-space:nowrap}
-.menubar .mb-l{display:flex;gap:calc(var(--k) * 19px)}.menubar b{font-weight:700}
-/* the notch demo: notch.js draws it in pt on a stage scaled to the screen, and hides menu titles the pill's left ear would cover */
-.screen .nd{position:absolute;inset:0;z-index:2;pointer-events:none}
-.sheen{position:absolute;inset:-12% -20%;z-index:3;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05) 88%)}
-.base{position:relative;height:clamp(9px,1.4vw,16px);margin:0 -2.5%;border-radius:2px 2px 50% 50%/2px 2px 100% 100%;background:linear-gradient(180deg,light-dark(#EEE8EB,#4B464F) 0,light-dark(#CFC8CC,#2D2931) 55%,light-dark(#A69FA4,#1A181D) 100%);box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.12))}
-.base i{position:absolute;left:50%;top:0;width:15%;height:42%;translate:-50% 0;border-radius:0 0 999px 999px;background:light-dark(#BDB5BA,#211E25)}
-/* demo materials: the Pill Studio swatches set data-mat on #demo (glass, clear, black); notch.css keys the open pill's material on it */
-/* picker: tabs and the page description under the screen */
-.picker{--nd-tab:var(--tab);--nd-tab-on:var(--tab-on);--nd-tab-on-ink:var(--tab-on-ink);color:var(--text);margin-top:clamp(36px,4vw,52px);text-align:center}
-.picker .nd-tabs{margin-top:0}
-.picker .nd-tabs button{min-height:44px;padding:0 18px;font-size:15px}
-.desc{color:var(--soft);min-height:3.2em;max-width:34em;margin:20px auto 0}
-/* glassy regions: a soft, pre-blurred meadow wash behind frosted cards */
-.glassy{position:relative;isolation:isolate;overflow:clip}
-.glassy::before,.glassy::after{content:"";position:absolute;inset:-64px 0;z-index:-1;pointer-events:none;background:center/cover no-repeat;translate:0 var(--lm-par,0px)}
-.glassy::before{background-image:linear-gradient(var(--bg),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,var(--bg)),url(assets/wash_day.jpg);opacity:calc((1 - var(--night)) * .42)}
-.glassy::after{background-image:linear-gradient(var(--bg),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,var(--bg)),url(assets/wash_night.jpg);opacity:calc(var(--night) * .8)}
-.feat .glassy{padding-block:clamp(64px,8vw,120px) clamp(64px,9vw,136px);margin-top:clamp(8px,2vw,24px)}
-.glass{background:light-dark(rgba(255,251,248,.6),rgba(23,21,26,.5));border:1px solid light-dark(rgba(255,255,255,.8),rgba(246,238,228,.09));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(246,238,228,.06)),0 24px 60px -36px light-dark(rgba(43,28,38,.35),rgba(0,0,0,.8))}
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tile.w2{grid-column:span 2}
-@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.w2{grid-column:auto}}
-@media (max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}}
-.tile{position:relative;border-radius:28px;padding:0 clamp(20px,2.4vw,30px) 14px;display:flex;flex-direction:column;min-height:300px}
-.tile h3{margin-top:22px}
-.tile p{color:var(--soft);margin-top:6px;font-size:16px;max-width:30em}
-.tile .go{all:unset;box-sizing:border-box;margin-top:auto;padding-top:10px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start;gap:6px;font:600 15px/1 Inter,system-ui;color:var(--accent);cursor:pointer}
-.tile .go::before{content:"";position:absolute;inset:0;border-radius:inherit}
-.tile .go::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;rotate:45deg;margin-left:2px}
-.tile .go:focus-visible{outline:2px solid #EE4F96;outline-offset:4px;border-radius:6px}
-.tile::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--accent);opacity:0;transition:opacity .3s ease-out;pointer-events:none}
-.tile.is-current::after{opacity:.5}
-/* previews: a small Lacy 2.1 pill hanging from each tile's top edge (black camera band over dark glass, Moon tiers) */
-.pv{--m85:rgba(255,251,248,.85);--m62:rgba(255,251,248,.62);position:relative;align-self:center;width:min(100%,420px);min-height:118px;color:#FFFBF8;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:14px;padding:22px 20px 16px;font:500 12px/1.3 Inter,system-ui;overflow:hidden;
- background:linear-gradient(180deg,#000 0,#000 18%,#2a2428 100%);box-shadow:0 0 0 1px light-dark(rgba(0,0,0,0),rgba(246,238,228,.07)),0 14px 30px -18px rgba(0,0,0,.55)}
-.tile:not(.w2) .pv{width:100%}
-.pv .g{display:block;flex:none}
-.pv b{font-weight:600}.pv i{font-style:normal}
-.pv-music{background:radial-gradient(circle at 54px 72px,rgba(242,92,159,.5) 0,rgba(242,92,159,.22) 70px,rgba(242,92,159,0) 170px),linear-gradient(180deg,#000 0,#000 18%,#3a2531 100%)}
-.pv-music .cv{width:64px;height:64px;flex:none;border-radius:15px;background:linear-gradient(135deg,#EE4F96 0%,#B8306F 55%,#17151A 100%);position:relative;overflow:hidden;box-shadow:0 5px 16px rgba(0,0,0,.32)}
-.pv-music .cv::after{content:"";position:absolute;left:44%;top:20%;width:36%;height:36%;border-radius:50%;background:rgba(247,227,223,.9)}
-.pv-music .tx{flex:1;display:flex;flex-direction:column}
-.pv-music b{font-size:15px;letter-spacing:-.2px}.pv-music .tx>i{color:var(--m85);font-size:13px;margin-top:1px}
-.pv .bar{height:4px;border-radius:2px;background:rgba(255,251,248,.15);margin-top:12px;overflow:hidden}
-.pv .bar span{display:block;height:100%;background:var(--m62);border-radius:2px;transform-origin:0 50%;transform:scaleX(.39)}
-.pv-music .ctl{display:flex;gap:30px;align-items:center;justify-content:center;margin-top:10px}
-.pv-home{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
-.pv-home .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.pv-home .top{font:700 10.5px/1 Inter;letter-spacing:.6px;color:var(--m85);margin-bottom:18px;align-items:center}
-.pv-home .hx b{display:block;font-size:15px;letter-spacing:-.2px}.pv-home .hx i{display:block;color:var(--m85);margin-top:3px;white-space:nowrap}
-.pv-home .hx em{font-style:normal;color:#F383B3;font-weight:600}
-.pv-home .hx.r{text-align:right}.pv-home .hx.r i{color:var(--m62)}
-.pv-cal{flex-direction:column;align-items:stretch;gap:8px}
-.pv-cal .wk{display:flex;justify-content:space-between}
-.pv-cal .wk span{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 9px/1 Inter;color:var(--m85)}
-.pv-cal .wk span b{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font:500 11.5px/1 Inter;font-variant-numeric:tabular-nums;color:rgba(255,251,248,.9)}
-.pv-cal .wk span.we{color:var(--m62)}.pv-cal .wk span.we b{color:var(--m62)}
-.pv-cal .wk span.td b{background:#EE4F96;color:#000;font-weight:700}
-.pv-cal .evs{display:flex;flex-direction:column;gap:2px}
-.pv-cal .evs>span{display:flex;gap:8px;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-weight:600;white-space:nowrap;overflow:hidden}
-.pv-cal .evs>span i{width:52px;flex:none;font:600 10.5px/1 Inter;color:var(--m62);font-variant-numeric:tabular-nums}
-.pv-cal .ev1{background:rgba(255,251,248,.07)}.pv-cal .ev1 i{color:#FFFBF8!important}.pv-cal .ev1 b{color:#E2B4C6}.pv-cal .ev2 b{color:#F383B3}
-.pv-shelf{gap:16px}
-.pv-shelf .stk{position:relative;width:78px;height:64px;flex:none}
-.pv-shelf .stk>span{position:absolute;left:22px;top:4px;transform-origin:50% 90%}
-.pv-shelf .stk>span:nth-child(1){transform:translateX(-7px) rotate(-9deg)}.pv-shelf .stk>span:nth-child(2){transform:rotate(-2deg)}.pv-shelf .stk>span:nth-child(3){transform:translateX(7px) rotate(6deg)}
-.pv-shelf .pg{display:block;width:36px;height:46px;border-radius:3px;background:#fff;box-shadow:0 1.5px 5px rgba(0,0,0,.3);position:relative}
-.pv-shelf .pg.z{background:repeating-linear-gradient(90deg,transparent 0 15px,#8B8790 15px 21px,transparent 21px),#EDEBEF}
-.pv-shelf .pg.im{width:44px;height:33px;margin:7px 0 0 -4px;background:linear-gradient(#C9D3D6,#EEF0EC);overflow:hidden}
-.pv-shelf .pg.im::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-14px;height:26px;border-radius:50%;background:#7C8B76}
-.pv-shelf .pg.pd::after{content:"PDF";position:absolute;left:5px;bottom:5px;font:800 6.5px/8px Inter;color:#C02F3D}
-.pv-shelf .pg.pd::before{content:"";position:absolute;left:6px;right:6px;top:8px;height:17px;background:repeating-linear-gradient(rgba(23,21,26,.22) 0 1.6px,transparent 1.6px 4.2px)}
-.pv-shelf .drop{display:block}
-.pv-shelf .tx b{display:block;font-size:15px;letter-spacing:-.2px}.pv-shelf .tx i{display:block;color:var(--m85);margin-top:3px}
-.pv-ask{justify-content:center}
-.pv-ask .fld{position:relative;flex:1;max-width:340px;display:flex;align-items:center;gap:9px;background:#221e23;border-radius:14px;padding:11px 12px;font-size:14px;white-space:nowrap;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(238,79,150,.9)}
-.pv-ask .q{position:relative;display:inline-block}
-.pv-ask .cover{position:absolute;top:-4px;bottom:-4px;left:0;width:100%;background:#221e23;transform:translateX(100%)}
-.pv-ask .cover::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:400px;background:#221e23}
-.pv-ask .cover::before{content:"";position:absolute;left:1px;top:50%;width:1.5px;height:16px;margin-top:-8px;background:#FFFBF8}
-.pv-live{justify-content:center;background:none;box-shadow:none;padding-top:0;align-items:flex-start}
-.pv-live .pk{position:relative;width:min(100%,250px);height:66px;background:#000;border-radius:0 0 22px 22px;padding:0 14px;transform-origin:50% 0}
-.pv-live .pk .pl,.pv-live .pk .rg{position:absolute;top:5px}
-.pv-live .pk .pl{left:16px;width:24px;height:24px;border-radius:28%;background:#575e2f;display:grid;place-items:center}
-.pv-live .pk .rg{right:16px;width:24px;height:24px}
-.pv-live .pk .rg svg{display:block}
-.pv-live .pk .rg em{position:absolute;inset:0;display:grid;place-items:center;font:700 8.5px/1 Inter;font-style:normal}
-.pv-live .pk .ln{position:absolute;left:16px;top:35px;line-height:1.25}.pv-live .pk .ln b{display:block;font-size:12.5px}.pv-live .pk .ln i{display:block;color:var(--m62);font-size:11px}
-.pv-tools{flex-wrap:wrap;justify-content:center;align-content:center;gap:8px}
-.pv-tools span{width:38px;height:38px;border-radius:12px;background:rgba(255,251,248,.07);display:grid;place-items:center;color:#FFFBF8}
-.pv-tools span:nth-child(2){background:#FFFBF8;color:#000}
-@media (prefers-reduced-motion:no-preference){
- .lm-wait:not(.is-played) .pv-home .hx,.lm-wait:not(.is-played) .pv-cal .wk span{opacity:.35;transform:translateY(6px) scale(.9)}
- .is-played .pv-home .hx,.is-played .pv-cal .wk span{animation:lm-pop var(--lm-spring-t) var(--lm-spring) both}
- .is-played .pv-home .hx.r{animation-delay:70ms}
- .is-played .pv-cal .wk span:nth-child(n+4){animation-delay:60ms}
-}
-/* figures */
-.figgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
-.fig{border-top:1px solid var(--line);padding-top:24px}
-.fig b{display:block;font:600 clamp(56px,8vw,112px)/1 Inter;font-variation-settings:"opsz" 32;letter-spacing:-.04em;color:var(--head)}
-.fig.hl b{color:var(--accent)}
-.fig span{display:block;margin-top:12px;color:var(--soft);max-width:17em}
-.cpu{display:block;width:min(100%,240px);height:auto;margin-top:22px;fill:none;stroke-linecap:square;stroke-width:1.5}
-.cpu .gl{stroke:var(--line)}.cpu .flat{stroke:var(--accent);transform-origin:0 0;transform-box:fill-box}
-/* New in 2.0 */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
-.card{position:relative;border-radius:32px;padding:clamp(28px,3.4vw,48px);min-height:380px;display:flex;flex-direction:column}
-.card p{color:var(--soft);margin-top:10px}
-.card .art{margin-top:auto;padding-top:28px}
-.timer{font:600 clamp(72px,10vw,128px)/1 Inter;font-variation-settings:"opsz" 32;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--head)}
-.prog{height:6px;border-radius:3px;background:var(--line);margin-top:18px;overflow:hidden}
-.prog i{display:block;height:100%;width:100%;background:#EE4F96;border-radius:3px;transform-origin:0 50%;transform:scaleX(.384)}
-.mats{display:flex;gap:12px;flex-wrap:wrap}
-.mat{all:unset;box-sizing:border-box;flex:1;min-width:90px;height:96px;border-radius:0 0 26px 26px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font:600 13px Inter,system-ui;color:#F6EEE4;cursor:pointer;position:relative;text-align:center}
-.mat::after{content:"";position:absolute;inset:-5px;border-radius:4px 4px 31px 31px;border:2px solid var(--accent);opacity:0;transition:opacity .25s ease-out;pointer-events:none}
-.mat[aria-pressed=true]::after{opacity:1}
-.mat:focus-visible{outline:2px solid #EE4F96;outline-offset:6px}
-.m-glass{background:linear-gradient(180deg,#000,#5b4652)}
-.m-clear{background:linear-gradient(180deg,#000 0,#000 14%,rgba(23,21,26,.62) 48%,rgba(23,21,26,.42));box-shadow:inset 0 0 0 1px rgba(255,251,248,.14)}
-.m-black{background:#000}
-/* privacy */
-.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-.priv{position:relative;border-radius:28px;padding:clamp(24px,2.6vw,34px)}
-.priv p{color:var(--soft);margin-top:8px}
-.ico{width:32px;height:32px;margin-bottom:22px;fill:none;stroke:var(--head);stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;overflow:visible}
-.ico .slash{stroke:var(--accent);transform-box:fill-box;transform-origin:0 0}
-.ico .hide{transform-box:fill-box;transform-origin:50% 0}
-/* FAQ */
-.faqs{margin-top:28px}
-details{border-bottom:1px solid var(--line);padding:10px 0}
-details summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;color:var(--head)}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";flex:none;font-weight:400;font-size:24px;line-height:1;color:var(--accent);width:24px;text-align:center}
-details[open] summary::after{rotate:45deg}
-details p{color:var(--soft);margin:2px 0 14px;max-width:62ch}
-@media (max-width:860px){.pair,.privacy,.figgrid{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
-/* download band and footer from Meadow: same in both themes */
-.dl{background:#E2B4C6 url(assets/hero_wide.jpg) center 100%/cover;text-align:center;color:#17151A}
-.dl h2{color:#17151A}
-.dl .icon{width:min(200px,40vw);margin:0 auto 24px}
-.dl .lead{font-size:19px;color:rgba(23,21,26,.72);margin:14px auto 0}
-.dl .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:780px;margin:36px auto 0;text-align:left}
-.dl .opt{background:rgba(255,251,248,.86);border-radius:24px;padding:24px;backdrop-filter:blur(14px)}
-.dl .opt h3{color:#17151A}
-.dl .fine{max-width:780px;margin:16px auto 0;padding:14px 22px;border-radius:18px;font-size:14px;line-height:1.5;text-align:left;color:light-dark(rgba(23,21,26,.72),rgba(246,238,228,.7));background:light-dark(rgba(255,251,248,.86),rgba(23,21,26,.62));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.dl .opt p{color:rgba(23,21,26,.68);font-size:15px;margin:8px 0 18px}
-.dl .btn{background:#17151A;color:#F6EEE4}
-:root[data-theme=dark] .dl{background-color:#17151A;background-image:url(assets/night.jpg);color:#F6EEE4}
-:root[data-theme=dark] .dl h2,:root[data-theme=dark] .dl .opt h3{color:#FFFBF8}
-:root[data-theme=dark] .dl .lead,:root[data-theme=dark] .dl .opt p{color:rgba(246,238,228,.7)}
-:root[data-theme=dark] .dl .opt{background:rgba(23,21,26,.62)}
-:root[data-theme=dark] .dl .btn{background:#EE4F96;color:#17151A}
-@media (prefers-color-scheme:dark){
-:root:not([data-theme=light]) .dl{background-color:#17151A;background-image:url(assets/night.jpg);color:#F6EEE4}
-:root:not([data-theme=light]) .dl h2,:root:not([data-theme=light]) .dl .opt h3{color:#FFFBF8}
-:root:not([data-theme=light]) .dl .lead,:root:not([data-theme=light]) .dl .opt p{color:rgba(246,238,228,.7)}
-:root:not([data-theme=light]) .dl .opt{background:rgba(23,21,26,.62)}
-:root:not([data-theme=light]) .dl .btn{background:#EE4F96;color:#17151A}}
-footer{background:#17151A;color:#F6EEE4;padding:40px 0}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:rgba(246,238,228,.7)}
-footer img{height:32px;width:auto}
-@media (max-width:860px){.dl .opts{grid-template-columns:minmax(0,1fr)}:root:not([data-theme=dark]) .dl{background-image:url(assets/hero_tall.jpg)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.npill{transition:none}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/firstopen.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<button type="button" class="sound-btn" aria-pressed="true" aria-label="Sound on"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Sound <span class="state">on</span></button>
-<div class="npill" data-mat="glass"><span class="matname" aria-live="polite"></span><img class="mini" src="assets/wordmark_letters_reversed.svg" alt="Lacy menu"><nav aria-label="Site"><a href="#features">Features</a><a href="#new">What's new</a><a href="#privacy">Privacy</a><a href="#faq">Help</a><a class="get" href="#download">Get Lacy</a></nav></div>
+<div id="world" aria-hidden="true"><canvas id="sky"></canvas></div>
+<div id="iris" aria-hidden="true"></div>
 
-<header class="hero"><div class="hero-pin">
- <div class="bgimg"><i class="day"></i><i class="nite"></i></div>
- <canvas class="meadow" aria-hidden="true"></canvas>
- <div class="topfade" aria-hidden="true"></div>
- <div class="wrap hero-a">
-  <img class="icon" src="assets/icon-440.webp" alt="Lacy app icon" fetchpriority="high">
-  <h1>Your notch, alive.</h1>
-  <p class="sub">A small, calm pill that grows out of the MacBook notch for your music, your calendar, your files and quick questions.</p>
-  <div class="ctas"><a class="btn main" href="#download">Download Lacy 2.0</a><a class="btn ghost" href="#features">Watch it open</a></div>
-  <small>Free for macOS 14 and later. No account.</small>
-  <p class="hint">Point at the pill at the top of this page. That's the menu.</p>
- </div>
- <div class="wrap hero-b">
-  <h2>It opens when you need it.</h2>
-  <p class="sub">And stays out of the way when you don't.</p>
- </div>
- <div class="wash" aria-hidden="true"></div>
-</div></header>
+<header class="top">
+ <nav class="links" aria-label="Site"><a class="home" href="#day" aria-label="Lacy, back to the top"><img class="wm l" src="assets/wordmark_letters.svg" alt=""><img class="wm d" src="assets/wordmark_letters_reversed.svg" alt=""></a><a href="#pages">Pages</a><a href="#privacy">Privacy</a><a href="#faq">Help</a></nav>
+ <div class="r"><button type="button" class="sound-btn" aria-pressed="true" aria-label="Sound on"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Sound <span class="state">on</span></span></button><a class="btn" href="#download">Get Lacy <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4"/><path d="M2 13.8h12"/></svg></a></div>
+</header>
+<div class="nbox"><div id="notch" data-mat="glass"></div></div>
+<button type="button" class="pill" data-s="rest" aria-label="Back to the start of the day"><span class="rest"><img src="assets/wordmark_letters_reversed.svg" alt=""></span><span class="at"><b></b><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="rgba(255,251,248,.25)" stroke-width="3"/><circle class="ring" cx="10" cy="10" r="7.6" fill="none" stroke="#EE4F96" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 10 10)"/></svg></span><span class="tm"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="rgba(255,251,248,.15)" stroke-width="3"/><circle class="left" cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-90 10 10)"/></svg><b></b></span><span class="get"><b><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4"/><path d="M2 13.8h12"/></svg>Lacy is on its way</b><i></i></span></button>
 
-<main class="mid">
-<section class="band say-band" aria-label="In one line"><div class="wrap">
-  <p class="say" data-say>It opens when you need it. And stays out of the way when you don't.</p>
+<div id="float" hidden role="group" aria-label="Timer"><svg class="rg" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="rgba(255,251,248,.15)" stroke-width="3"/><circle class="left" cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" transform="rotate(-90 10 10)"/></svg><b></b><span class="fb"><button type="button" data-t="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="pa" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="pl" d="M8 4.6 19.4 12 8 19.4z"/></svg></button><button type="button" data-t="dock" aria-label="Back to the notch"><svg class="ln" viewBox="0 0 24 24"><path d="M5 4.6h14M12 20V9M7.4 13.4 12 8.8l4.6 4.6"/></svg></button><button type="button" data-t="stop" aria-label="Stop"><svg class="ln" viewBox="0 0 24 24"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></svg></button></span></div>
+<section id="day" aria-label="One day with Lacy"><div class="stage">
+ <div id="files" aria-hidden="true"></div>
+ <div class="words" id="words">
+  <div class="w first pre" data-i="-1"><h1>Your notch, alive.</h1><p class="s">A small pill that grows out of the MacBook notch for your music, calendar, files and quick questions.</p><div class="acts"><a class="btn" href="https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg" data-dl>Download Lacy <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4"/><path d="M2 13.8h12"/></svg></a><button class="btn ghost" type="button" data-go="0">Live a day with it</button></div></div>
+ </div>
+ <div class="track" id="track"><div class="rail" id="rail" role="group" aria-label="Times of the day"><span class="clk" aria-hidden="true"><b></b></span></div><a class="skip" href="#pages">Skip<span> the day</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 6 8 10.500 12.500 6"/></svg></a></div>
 </div></section>
 
-<section class="band feat" id="features"><div class="wrap">
-  <div class="sec-head center">
-    <p class="eyebrow">Inside the notch</p>
-    <h2 class="lm-h">Six pages. One notch.</h2>
-    <p class="lede">Music, calendar, files, quick questions and more, one page at a time. Pick a page under the screen, or click the pill itself.</p>
-  </div>
-  <div class="showcase">
+<main class="mid">
+<section class="band say-band" data-name="Lacy" aria-label="In one line"><div class="wrap"><p class="say" data-say>It opens when you need it. And stays out of the way when you don't.</p></div></section>
+
+<section class="band sky feat" id="pages" data-name="Pages">
+  <div class="open">
+    <div class="index"><h2 class="lm-h">Pick a page and the notch opens to it.</h2>
+    <ul id="list">
+      <li><button type="button" data-show="0" aria-pressed="false">Now Playing</button><div><p>The cover leads and its colour tints the glass. Spotify, Music, YouTube in the browser and podcasts.</p></div></li>
+      <li><button type="button" data-show="1" aria-pressed="false">Home</button><div><p>When nothing plays: your next event, and your battery as one number.</p></div></li>
+      <li><button type="button" data-show="2" aria-pressed="false">Calendar</button><div><p>Your week and its agenda, or the next event beside the month. Each calendar keeps its colour.</p></div></li>
+      <li><button type="button" data-show="3" aria-pressed="false">Shelf</button><div><p>Drop files on the notch, then carry them out as one stack or AirDrop them.</p></div></li>
+      <li><button type="button" data-show="4" aria-pressed="false">Ask</button><div><p>Type a question and send it to the AI app you already use.</p></div></li>
+      <li><button type="button" data-show="5" aria-pressed="false">Live Activities</button><div><p>Charging, AirPods, Focus and meetings show by themselves, on one line or two.</p></div></li>
+      <li><button type="button" data-show="6" aria-pressed="false">Tools</button><div><p>Timer, Keep Awake, Clipboard, Color, Mirror, Note and Screenshot.</p></div></li>
+    </ul></div>
     <div class="mac" id="mac">
       <div class="screen">
-        <div class="wall" data-liquid data-liquid-position="50% 100%" data-liquid-day="assets/hero_wide.jpg" data-liquid-night="assets/night.jpg" aria-hidden="true"></div>
-        <div class="menubar" aria-hidden="true"><span class="mb-l"><b>Files</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></span><span class="mb-r">Sun 20 Dec &nbsp;9:41</span></div>
+        <div class="wall" data-liquid data-liquid-position="50% 100%" data-liquid-day="assets/meadow_day.jpg" data-liquid-night="assets/meadow_night.jpg" aria-hidden="true"></div>
+        <div class="menubar" aria-hidden="true"><span class="mb-l"><b>Files</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></span><span class="mb-r">9:41</span></div>
         <div id="demo" data-mat="glass"></div>
         <div class="sheen" aria-hidden="true"></div>
       </div>
       <div class="base" aria-hidden="true"><i></i></div>
     </div>
-    <div class="picker">
-      <div id="tabs"></div>
-      <p class="desc" id="desc" aria-live="polite">At rest the pill is exactly the notch. Point at it and it lifts; click it to open. When a song plays, it sits in the ears.</p>
-    </div>
   </div>
-</div>
-<div class="glassy"><div class="wrap">
-  <div class="bento">
-    <article class="tile glass w2" data-page="0" data-live>
-      <div class="pv pv-music" aria-hidden="true"><span class="cv"></span><span class="tx"><b>Pink Hour</b><i>Moon Fields</i><span class="bar"><span></span></span><span class="ctl"><span data-ico="backward.fill 13 #FFFBF8"></span><span data-ico="pause.fill 17 #FFFBF8"></span><span data-ico="forward.fill 13 #FFFBF8"></span></span></span></div>
-      <h3>Now Playing</h3><p>The cover leads and its colour tints the glass. Spotify, Music, YouTube in the browser and podcasts.</p>
-      <button type="button" class="go" data-show="0" aria-label="Now Playing: see it in the notch">See it in the notch</button>
-    </article>
-    <article class="tile glass" data-page="1" data-live>
-      <div class="pv pv-home" aria-hidden="true"><span class="row top"><span>SUN 20</span><span>9:41</span></span><span class="row"><span class="hx"><b>Design review</b><i>10:30 – 11:15 AM · <em>in 49 min</em></i></span><span class="hx r"><b>84%</b><i>5h 12m left</i></span></span></div>
-      <h3>Home</h3><p>When nothing plays: your next event, and your battery as one number.</p>
-      <button type="button" class="go" data-show="1" aria-label="Home: see it in the notch">See it in the notch</button>
-    </article>
-    <article class="tile glass" data-page="2" data-live>
-      <div class="pv pv-cal" aria-hidden="true"><span class="wk"><span>M<b>14</b></span><span>T<b>15</b></span><span>W<b>16</b></span><span>T<b>17</b></span><span>F<b>18</b></span><span class="we">S<b>19</b></span><span class="we td">S<b>20</b></span></span><span class="evs"><span class="ev1"><i>Now</i><b>Standup</b></span><span class="ev2"><i>10:30 AM</i><b>Design review</b></span></span></div>
-      <h3>Calendar</h3><p>Your week and its agenda, or the next event beside the month. Each calendar keeps its colour.</p>
-      <button type="button" class="go" data-show="2" aria-label="Calendar: see it in the notch">See it in the notch</button>
-    </article>
-    <article class="tile glass" data-page="3" data-live>
-      <div class="pv pv-shelf" aria-hidden="true"><span class="stk"><span><i class="pg z"></i></span><span><i class="pg im"></i></span><span><span class="drop"><i class="pg pd"></i></span></span></span><span class="tx"><b>4 files</b><i>Brief.pdf and 3 more</i></span></div>
-      <h3>Shelf</h3><p>Drop files on the notch, then carry them out as one stack or AirDrop them.</p>
-      <button type="button" class="go" data-show="3" aria-label="Shelf: see it in the notch">See it in the notch</button>
-    </article>
-    <article class="tile glass" data-page="4" data-live>
-      <div class="pv pv-ask" aria-hidden="true"><span class="fld"><span data-ico="sparkle 13 #FFFBF8"></span><span class="q">why is the sky so pink today<span class="cover"></span></span></span></div>
-      <h3>Ask</h3><p>Type a question and send it to the AI app you already use.</p>
-      <button type="button" class="go" data-show="4" aria-label="Ask: see it in the notch">See it in the notch</button>
-    </article>
-    <article class="tile glass" data-page="5" data-live>
-      <div class="pv pv-live" aria-hidden="true"><span class="pk"><span class="pl"><span data-ico="bolt.fill 12 #9CA855"></span></span><span class="rg"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.7" fill="none" stroke="rgba(255,251,248,.15)" stroke-width="2.6"/><circle cx="12" cy="12" r="10.7" fill="none" stroke="#9CA855" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="56.5 67.2" transform="rotate(-90 12 12)"/></svg><em>84</em></span><span class="ln"><b>Charging</b><i>Full in 35 min</i></span></span></div>
-      <h3>Live Activities</h3><p>Charging, AirPods, Focus, meetings and battery, right where your eyes already are.</p>
-      <button type="button" class="go" data-show="5" aria-label="Live Activities: see it in the notch">See it in the notch</button>
-    </article>
-    <article class="tile glass w2" data-page="6" data-live>
-      <div class="pv pv-tools" aria-hidden="true"><span><span data-ico="stopwatch.fill 15 currentColor medium"></span></span><span><span data-ico="cup.and.saucer.fill 15 currentColor medium"></span></span><span><span data-ico="doc.on.clipboard.fill 15 currentColor medium"></span></span><span><span data-ico="eyedropper.halffull 15 currentColor medium"></span></span><span><span data-ico="person.crop.square.fill 15 currentColor medium"></span></span><span><span data-ico="square.and.pencil 15 currentColor medium"></span></span><span><span data-ico="camera.fill 15 currentColor medium"></span></span></div>
-      <h3>Tools</h3><p>Timer, Keep Awake, Clipboard, Color, Mirror, Note and Screenshot. The tile you tap stays while its card opens.</p>
-      <button type="button" class="go" data-show="6" aria-label="Tools: see it in the notch">See it in the notch</button>
-    </article>
-  </div>
-</div></div>
 </section>
 
-<section class="band figs" aria-labelledby="h-quiet"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Performance</p><h2 class="lm-h" id="h-quiet">Quiet by default.</h2></div>
-  <div class="figgrid">
-    <div class="fig hl" data-live><b>0.0%</b><span>CPU when idle. Nothing polls; updates arrive by push.</span>
-      <svg class="cpu" viewBox="0 0 240 44" aria-hidden="true"><path class="gl" d="M0 4.75H240M0 20.75H240"/><path class="flat" d="M0 36.75H240"/></svg></div>
-    <div class="fig"><b data-count="25" data-suffix=" MB">25 MB</b><span>of memory, give or take.</span></div>
-    <div class="fig"><b>0</b><span>accounts, trackers or sign-ups.</span></div>
-  </div>
-</div></section>
+<section class="hush" id="quiet" data-name="Quiet" aria-labelledby="h-quiet"><div class="hold"><div class="wrap">
+  <h2 class="lm-h" id="h-quiet">When you stop, Lacy stops.</h2>
+  <p class="lede"><span class="mv">Hold still and watch the grass settle. This meadow is only drawn while something moves. Lacy works the same way: </span>0.0% CPU while nothing is happening.</p>
+  <p class="meter" aria-hidden="true"><canvas></canvas><b>60</b><span>frames a second</span></p>
+  <p class="small">About 40 MB of memory. No account, no trackers.</p>
+</div></div></section>
 
-<div class="glassy">
-<section class="band" id="new"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">What's new</p><h2 class="lm-h">New in Lacy 2.0</h2></div>
-  <div class="pair">
-    <div class="card glass" data-live data-timer>
-      <h3>Focus timer</h3><p>25 minutes on, 5 off, a longer break every fourth round. Pops out into a small window that docks to a screen edge.</p>
-      <div class="art"><div class="timer" data-rem="924" data-round="1500">15:24</div><div class="prog"><i></i></div></div>
-    </div>
-    <div class="card glass">
-      <h3>Pill Studio</h3><p>Liquid Glass, Clear or Black, a tint and a size, or a preset to start from. Pick a material: the notch at the top of this page, and the one on the screen above, change with it.</p>
-      <div class="art mats" role="group" aria-label="Pill material for the notch at the top of the page">
-        <button type="button" class="mat m-glass" data-mat="glass" aria-pressed="true">Liquid Glass</button>
-        <button type="button" class="mat m-clear" data-mat="clear" aria-pressed="false">Clear</button>
-        <button type="button" class="mat m-black" data-mat="black" aria-pressed="false">Black</button>
-      </div>
-    </div>
+<section class="band night-band" id="late" data-name="Timer" data-live><div aria-hidden="true"><i class="ff" style="left:34%;top:48%;--d:3.7s;--w:1.6s;--x:-21px;--y:-45px"></i><i class="ff" style="left:12%;top:12%;--d:4.4s;--w:3.7s;--x:-33px;--y:-36px"></i><i class="ff" style="left:70%;top:78%;--d:4.3s;--w:3.1s;--x:-27px;--y:-34px"></i><i class="ff" style="left:31%;top:13%;--d:5.6s;--w:3.2s;--x:-6px;--y:-38px"></i><i class="ff" style="left:25%;top:49%;--d:4.2s;--w:3.5s;--x:7px;--y:-45px"></i><i class="ff" style="left:81%;top:53%;--d:5.1s;--w:2.0s;--x:-18px;--y:-35px"></i><i class="ff" style="left:64%;top:45%;--d:3.6s;--w:3.7s;--x:30px;--y:-31px"></i><i class="ff" style="left:4%;top:47%;--d:4.9s;--w:3.5s;--x:25px;--y:-38px"></i><i class="ff" style="left:56%;top:64%;--d:5.0s;--w:1.7s;--x:-20px;--y:-36px"></i><i class="ff" style="left:43%;top:43%;--d:5.5s;--w:0.2s;--x:-35px;--y:-21px"></i><i class="ff" style="left:84%;top:45%;--d:4.7s;--w:2.6s;--x:3px;--y:-41px"></i><i class="ff" style="left:90%;top:35%;--d:3.6s;--w:3.7s;--x:40px;--y:-22px"></i><i class="ff" style="left:39%;top:33%;--d:4.3s;--w:3.0s;--x:1px;--y:-10px"></i><i class="ff" style="left:75%;top:35%;--d:5.8s;--w:0.4s;--x:-33px;--y:-36px"></i><i class="ff" style="left:39%;top:84%;--d:5.0s;--w:0.9s;--x:2px;--y:-39px"></i><i class="ff" style="left:41%;top:68%;--d:3.5s;--w:1.4s;--x:-30px;--y:-32px"></i><i class="ff" style="left:90%;top:51%;--d:3.4s;--w:1.2s;--x:-21px;--y:-24px"></i><i class="ff" style="left:83%;top:19%;--d:4.2s;--w:0.8s;--x:16px;--y:-32px"></i><i class="ff" style="left:21%;top:42%;--d:4.4s;--w:3.8s;--x:2px;--y:-14px"></i><i class="ff" style="left:5%;top:56%;--d:3.5s;--w:0.7s;--x:6px;--y:-32px"></i><i class="ff" style="left:77%;top:22%;--d:4.5s;--w:0.8s;--x:-14px;--y:-43px"></i><i class="ff" style="left:11%;top:17%;--d:3.5s;--w:0.7s;--x:-21px;--y:-12px"></i></div>
+ <div class="wrap round" id="round" data-on="0">
+  <h2 class="lm-h">One more round.</h2>
+  <p class="lede">25 minutes on, 5 off, a longer break every fourth round. Pick one and it counts for real, in the notch at the top of this page, while you read on.</p>
+  <p class="big" id="big" role="timer" aria-label="25 minutes">25:00</p>
+  <div class="keys">
+   <div class="pick" role="group" aria-label="Start a timer"><button type="button" class="go" data-min="25" data-focus>Focus</button><button type="button" data-min="1">1m</button><button type="button" data-min="5">5m</button><button type="button" data-min="10">10m</button><button type="button" data-min="15">15m</button><button type="button" data-min="45">45m</button></div>
+   <div class="run"><button type="button" class="go" data-t="pause">Pause</button><button type="button" data-t="pop">Pop it out</button><button type="button" data-t="stop">Stop</button><span class="say" aria-live="polite"></span></div>
   </div>
-</div></section>
+ </div>
+</section>
 
-<section class="band" id="privacy"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Privacy</p><h2 class="lm-h">Your day stays on your Mac.</h2></div>
-  <div class="privacy">
-    <div class="priv glass" data-live>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20.25v-1.5c0-2.5 2-4.5 4.5-4.5h5.5c2.5 0 4.5 2 4.5 4.5v1.5"/><path class="slash" d="M3.75 3.75l16.5 16.5"/></svg>
-      <h3>No account</h3><p>Open it and it works.</p></div>
-    <div class="priv glass" data-live>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.75 12S6 6.25 12 6.25 21.25 12 21.25 12 18 17.75 12 17.75 2.75 12 2.75 12z"/><circle cx="12" cy="12" r="2.75"/><path class="slash" d="M3.75 3.75l16.5 16.5"/></svg>
-      <h3>No tracking</h3><p>No analytics. Calendar and clipboard data stay on the Mac. Lacy only goes online for covers, lyrics, updates, the AI logos in Ask and calendars you add by link.</p></div>
-    <div class="priv glass" data-live>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.75 4.75h18.5v14.5H2.75z"/><path class="hide" d="M8.75 4.75v1.5h6.5v-1.5" stroke-dasharray="1.5 1.5"/><path d="M6.75 16.25h10.5"/></svg>
-      <h3>Steps aside</h3><p>Hides over full-screen apps and, if you like, from screenshots and screen sharing.</p></div>
-  </div>
+<section id="studio" data-name="Pill Studio"><div class="desk"><div class="wrap">
+  <h2 id="mix">Make it <button type="button" data-w="size"><span>large</span></button>, in <button type="button" data-w="mat"><span>Liquid Glass</span></button><span class="tn">, <button type="button" data-w="tint"><span>tinted by the song</span></button></span>.</h2>
+  <p class="lede">Press a pink word and the notch above changes. This is Pill Studio. Closed, the pill is always black, like the notch.</p>
+</div></div></section>
+
+<div class="paper">
+<section class="band" id="privacy" data-name="Privacy"><div class="wrap priv-grid">
+  <div class="stick"><h2 class="lm-h">Your day stays on your Mac.</h2><p class="lede">No account and no analytics. When Lacy does go online, it’s for one of these.</p></div>
+  <dl class="goes" data-live><div class="out" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20H17a1.5 1.5 0 0 0 1.5-1.5V12"/><g class="mv"><path d="M12 15V4M8 7.8 12 3.8l4 4"/></g></svg><dt>Cover art</dt><dd>To find a cover or a sharper one, the song’s title and artist go to Apple’s music catalogue, a Spotify track’s ID to Spotify, and a video’s ID to YouTube.</dd></div><div class="out" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20H17a1.5 1.5 0 0 0 1.5-1.5V12"/><g class="mv"><path d="M12 15V4M8 7.8 12 3.8l4 4"/></g></svg><dt>Lyrics</dt><dd>Off until you turn them on. Then the song’s title, artist, album and length go to LRCLIB.</dd></div><div class="out" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20H17a1.5 1.5 0 0 0 1.5-1.5V12"/><g class="mv"><path d="M12 15V4M8 7.8 12 3.8l4 4"/></g></svg><dt>Ask</dt><dd>What you type goes to the AI you picked: its Mac app if you have it, otherwise its website. Lacy gets that AI’s icon from Google once and keeps it.</dd></div><div class="out" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20H17a1.5 1.5 0 0 0 1.5-1.5V12"/><g class="mv"><path d="M12 15V4M8 7.8 12 3.8l4 4"/></g></svg><dt>Updates</dt><dd>Lacy looks for new versions on a public GitHub page.</dd></div><div class="out" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20H17a1.5 1.5 0 0 0 1.5-1.5V12"/><g class="mv"><path d="M12 15V4M8 7.8 12 3.8l4 4"/></g></svg><dt>Calendar links</dt><dd>Only if you add a calendar by its link. Lacy downloads it from that address, and again about every 30 minutes.</dd></div><div class="out" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20H17a1.5 1.5 0 0 0 1.5-1.5V12"/><g class="mv"><path d="M12 15V4M8 7.8 12 3.8l4 4"/></g></svg><dt>Weather</dt><dd>Off until you pick a place. Then where it is, rounded to about 1 km, goes to MET Norway for the forecast. If you type a city, Apple looks it up.</dd></div><div class="in" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.4"/><g class="mv"><path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"/></g></svg><dt>Calendar and clipboard</dt><dd>They stay on your Mac.</dd></div></dl>
+</div></section>
+<section class="band" id="faq" data-name="Help"><div class="wrap faq-grid">
+  <h2 class="lm-h">Questions</h2>
+  <div class="faqs" id="faqs"><details><summary>What is Lacy?</summary><p>Lacy is a free notch app for MacBook. It turns the notch into a small pill for what’s playing, your calendar, a shelf for files, quick AI questions, a focus timer and tools. It opens when you point at it and stays out of the way when you don’t.</p></details><details><summary>What can the MacBook notch do?</summary><p>On its own, it only makes room for the camera. With Lacy, the notch can control your music, show your next event, hold files while you move them, take a quick question for an AI, run a timer and show battery and AirPods alerts.</p></details><details><summary>Which Macs does Lacy run on?</summary><p>Lacy runs on any Mac with macOS 14 or later. MacBooks with a notch get the full Lacy, the 2026 MacBook Pro included. Every other Mac gets Lacy 1.1, which draws its own pill under the menu bar.</p></details><details><summary>Is Lacy free?</summary><p>Yes, Lacy is free, and you don’t need an account.</p></details><details><summary>Does Lacy work with Spotify and Apple Music?</summary><p>Yes. Lacy shows and controls what’s playing in Spotify, Apple Music, YouTube in the browser and podcast apps.</p></details><details><summary>macOS says “Lacy Not Opened”. Help?</summary><p>That’s expected, because Lacy isn’t notarized by Apple yet. Press Done, then open System Settings, choose Privacy &amp; Security, scroll to the bottom and press Open Anyway, then Open Anyway again. The steps are drawn at the end of this page. On macOS 14 you can right-click Lacy and choose Open instead.</p></details><details><summary>Will Lacy slow my Mac down?</summary><p>No. Lacy idles at 0.0% CPU and about 40 MB of memory.</p></details><details><summary>Does Lacy hide in full screen?</summary><p>Yes. Over full-screen apps Lacy turns invisible and lets clicks through until you point right at the notch. It also steps aside while you’re in the app that’s playing.</p></details><details><summary>Does Lacy work on the lock screen?</summary><p>Yes. While your Mac is locked, a glass card shows what’s playing, with play, pause and skip. Tap the cover for a full-screen player with synced lyrics. Space plays and pauses, the arrow keys skip.</p></details><details><summary>Can I change how Lacy looks?</summary><p>Yes. Pill Studio sets what the open pill is made of, its tint and size, and what sits beside the notch. Start from a preset, or save your own look and share it as a file.</p></details><details><summary>Can Lacy hide from screenshots?</summary><p>Yes. Lacy can hide from screenshots and screen sharing. It’s a setting you turn on.</p></details></div>
 </div></section>
 </div>
-
-<section class="band" id="faq"><div class="wrap" style="max-width:900px">
-  <div class="sec-head"><p class="eyebrow">Help</p><h2 class="lm-h">Questions</h2></div>
-  <div class="faqs" id="faqs">
-    <details><summary>What is Lacy?</summary><p>Lacy is a free notch app for MacBook. It turns the notch into a small pill for what’s playing, your calendar, a shelf for files, quick AI questions, a focus timer and tools. It opens when you point at it and stays out of the way when you don’t.</p></details>
-    <details><summary>What can the MacBook notch do?</summary><p>On its own, it only makes room for the camera. With Lacy, the notch can control your music, show your next event, hold files while you move them, take a quick question for an AI, run a timer and show battery and AirPods alerts.</p></details>
-    <details><summary>Which Macs does Lacy run on?</summary><p>Lacy runs on any Mac with macOS 14 or later. Lacy 2.0 is for MacBooks with a notch, the 2026 MacBook Pro included. Every other Mac gets Lacy 1.1, which draws its own pill under the menu bar.</p></details>
-    <details><summary>Is Lacy free?</summary><p>Yes, Lacy is free, and you don’t need an account.</p></details>
-    <details><summary>Does Lacy work with Spotify and Apple Music?</summary><p>Yes. Lacy shows and controls what’s playing in Spotify, Apple Music, YouTube in the browser and podcast apps.</p></details>
-    <details><summary>macOS says &ldquo;Lacy Not Opened&rdquo;. Help?</summary><p>That&rsquo;s expected, because Lacy isn&rsquo;t notarized by Apple yet. Press <b>Done</b>, then open System Settings, choose Privacy &amp; Security, scroll to the bottom and press <b>Open Anyway</b>, then <b>Open Anyway</b> again in the box that appears. On macOS 14 you can right-click Lacy and choose <b>Open</b> instead.</p></details>
-    <details><summary>Will Lacy slow my Mac down?</summary><p>No. Lacy idles at 0.0% CPU and about 25 MB of memory.</p></details>
-    <details><summary>Does Lacy hide in full screen?</summary><p>Yes. Over full-screen apps Lacy turns invisible and lets clicks through until you point right at the notch. It also steps aside while you’re in the app that’s playing.</p></details>
-    <details><summary>Does Lacy work on the lock screen?</summary><p>Yes. While your Mac is locked, a see-through glass card shows what's playing, with play, pause and skip. Tap the cover for a full-screen player with synced lyrics. Space plays and pauses, the arrow keys skip. Prefer frosted? Pick Match System in Settings.</p></details>
-    <details><summary>Can I change how Lacy looks?</summary><p>Yes. Pill Studio sets what the open pill is made of (Liquid Glass, clear glass or black), its tint and size, and what sits beside the notch. Start from a preset (Minimal, Music, Deep Work, Maximal), or save your own look and share it as a file. The Extensions library turns each feature on or off.</p></details>
-    <details><summary>Can Lacy hide from screenshots?</summary><p>Yes. Lacy can hide from screenshots and screen sharing. It’s a setting you turn on.</p></details>
-    <details><summary>What does Lacy collect?</summary><p>Nothing. Lacy has no account and no analytics. It goes online to find covers (the song’s title and artist go to Apple’s music catalogue, a Spotify track’s ID to Spotify, a video’s ID to YouTube), for lyrics from LRCLIB if you turn them on, for the AI icons in Ask (from Google), for calendars you add by link, and to check GitHub for updates. What you type in Ask goes to the AI you picked.</p></details>
-  </div>
-</div></section>
 </main>
 
-<section class="band dl" id="download" data-liquid data-liquid-day="assets/hero_wide.jpg" data-liquid-night="assets/night.jpg"><div class="wrap">
-  <img class="icon" src="assets/icon.webp" alt="Lacy app icon">
-  <h2>Get Lacy</h2>
-  <p class="lead">Free. Apple silicon and Intel. Updates itself.</p>
-  <div class="opts" id="which-lacy">
-    <div class="opt"><h3>Lacy 2.0</h3><p>For MacBooks with a notch: MacBook Air with M2 and later, MacBook Pro 14 and 16 inch from 2021, and the 2026 MacBook Pro.</p><a class="btn" href="https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg" download>Download 2.0</a></div>
-    <div class="opt"><h3>Lacy 1.1</h3><p>For every other Mac on macOS 14 or later: Intel MacBooks, the M1 MacBook Air, iMac, Mac mini, Mac Studio and Mac Pro. A small pill hangs from the menu bar.</p><a class="btn" href="https://github.com/kirann-05/lacy-releases/releases/download/v1.1.4-7.2/Lacy.dmg" download>Download 1.1</a></div>
-  </div>
-  <p class="fine">Not sure which Mac you have? Apple menu, About This Mac shows the model. A .dmg of about 5 MB. Lacy isn&rsquo;t notarized by Apple yet. The first time, press Done, then go to System Settings, Privacy &amp; Security, and press Open Anyway, twice.</p>
+<section id="download" data-name="Get Lacy" aria-label="Get Lacy"><div class="stage" id="home">
+ <div class="dawn" id="dawn"><h2>Morning again.</h2></div>
+ <img id="tile" src="assets/icon.webp" alt="">
+ <div class="take" id="take"><h2>Take it home.</h2><p>Free for macOS 14 and later. About 15 MB. No account.</p><a class="btn" href="https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg" data-dl>Download Lacy <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4"/><path d="M2 13.8h12"/></svg></a></div>
 </div></section>
+
+<div class="last" id="install" data-name="Install">
+<section class="band" style="padding-top:clamp(20px,4vw,60px)"><div class="wrap" id="which-lacy">
+  <h2 class="lm-h">Which Mac is yours?</h2>
+  <div class="opts">
+   <div class="opt"><svg class="m" viewBox="0 0 76 50" aria-hidden="true"><rect x="10" y="3" width="56" height="37" rx="4"/><path d="M31 3h14v3.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 31 6.500z" fill="currentColor" stroke="none"/><path d="M2 45h72" stroke-linecap="round"/></svg><h3>A MacBook with a notch</h3><p>MacBook Air with M2 and later, MacBook Pro 14 and 16 inch from 2021, and the 2026 MacBook Pro.</p><a class="btn" href="https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg" data-dl>Download Lacy <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4"/><path d="M2 13.8h12"/></svg></a></div>
+   <div class="opt"><svg class="m" viewBox="0 0 76 50" aria-hidden="true"><rect x="10" y="3" width="56" height="34" rx="4"/><path d="M33 8.500h10" stroke-width="4" stroke-linecap="round"/><path d="M38 37v8M27 46h22" stroke-linecap="round"/></svg><h3>Any other Mac</h3><p>iMac, Mac mini, Mac Studio, Mac Pro, Intel MacBooks and the M1 MacBook Air. A small pill hangs from the menu bar.</p><a class="btn two" href="https://github.com/kirann-05/lacy-releases/releases/download/v1.1.4-7.2/Lacy.dmg" data-dl>Download Lacy 1.1 <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4"/><path d="M2 13.8h12"/></svg></a></div>
+  </div>
+  <p class="fine">Not sure? Apple menu, About This Mac shows the model.</p>
+</div></section>
+<section class="band" id="open" style="padding-top:0"><div class="wrap">
+  <h2 class="lm-h">Opening it the first time.</h2>
+  <p class="lede">Lacy isn’t notarized by Apple yet, so your Mac asks you to decide, once. These are the windows you’ll see, in order. Press the marked button in each, or pick a step.</p>
+  <div class="fo" id="fo" aria-hidden="true"></div>
+  <ol class="fs">
+   <li><button type="button">Drag it over</button><p>Open the download and drop Lacy on Applications. Then open Lacy from there.</p></li>
+   <li><button type="button">Press Done</button><p>Your Mac stops it the first time, which is expected. Leave the blue button alone: it deletes Lacy.</p></li>
+   <li><button type="button">Find Open Anyway</button><p>Apple menu, System Settings, Privacy &amp; Security, then scroll to the bottom. The button stays for about an hour.</p><a id="foOpen" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" hidden>Open that page on this Mac</a></li>
+   <li><button type="button">Press it once more</button><p>Your Mac asks again. Open Anyway is the middle button this time, under the blue one.</p></li>
+   <li><button type="button">Confirm it’s you</button><p>Use Touch ID or your password. Lacy opens, and from then on it opens like any other app.</p></li>
+  </ol>
+  <p class="fine">These are drawings of the windows in macOS 26, so yours can look a little different. On macOS 15, Done sits to the left of the blue button. On macOS 14, right-click Lacy in Applications and choose Open instead.</p>
+</div></section>
+</div>
 <footer><div class="wrap"><img src="assets/wordmark_horizontal_dark.svg" alt="Lacy"><span>&copy; 2026 Lacy. Not affiliated with Apple Inc.</span></div></footer>
 
-<script type="module" id="meadow3d" src="assets/meadow3d.js"></script>
 <script src="assets/notch.js"></script>
-<script src="assets/hero.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/liquid.js"></script>
 <script src="assets/sound.js"></script>
-<script>
-{
-const D=['The cover leads and its colour tints the glass. Pause, and the cover eases back.',
- 'When nothing plays, Home shows your next event and your battery. Click the event to open Calendar.',
- 'Two layouts: your week and its agenda, or the next event with the month beside it.',
- 'Drop files on the notch and they wait as one stack. Drag the stack out, AirDrop or share it.',
- 'Type a question and send it to the AI app you already use.',
- 'Status on one line, or a two-line glance for charging, meetings and low battery. Volume shows in the ears or as a slider: drag it.',
- 'Timer, Keep Awake, Clipboard, Color, Mirror, Note and Screenshot. The tile you tap stays while its card opens.'];
-const D0='At rest the pill is exactly the notch. Point at it and it lifts; click it to open. When a song plays, it sits in the ears.';
-const desc=document.getElementById('desc'),demo=document.getElementById('demo'),mac=document.getElementById('mac');
-const tiles=[...document.querySelectorAll('.tile[data-page]')];
-let cur=0;
-const api=(window.LacyNotch?LacyNotch:()=>({show(){},close(){}}))(demo,{tabsEl:document.getElementById('tabs'),onChange:i=>{
-  cur=i;const t=i>=0?D[i]:D0;
-  if(desc.textContent!==t){desc.textContent=t;desc.classList.remove('swap');void desc.offsetWidth;desc.classList.add('swap')}
-  tiles.forEach(t=>t.classList.toggle('is-current',+t.dataset.page===i));
-  if(window.LacySound&&i>=0)LacySound.chime();
-}});
-/* a bento tile shows its page in the demo, and brings the screen into view when it is mostly off screen */
-const still=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
-document.querySelectorAll('.tile .go').forEach(b=>b.addEventListener('click',()=>{
-  api.show(+b.dataset.show);
-  const r=mac.getBoundingClientRect(),vh=innerHeight||1;
-  if(r.top<-r.height*.35||r.top>vh*.6)mac.scrollIntoView({behavior:still()?'auto':'smooth',block:'center'});
-}));
-/* Pill Studio: the swatches set data-mat on the demo (glass, clear, black); notch.css keys the open pill material on it */
-const mats=document.querySelectorAll('.mat[data-mat]');
-const npill=document.querySelector('.npill'),matname=npill&&npill.querySelector('.matname');
-const MATN={glass:'Liquid Glass',clear:'Clear',black:'Black'};
-let matTimer=0;
-function setMat(v,announce){
-  if(!MATN[v])return;
-  demo.dataset.mat=v;
-  if(npill)npill.dataset.mat=v;
-  mats.forEach(x=>x.setAttribute('aria-pressed',x.dataset.mat===v));
-  try{localStorage.setItem('lacy-pill-mat',v)}catch(e){}
-  if(announce&&npill&&matname){
-    matname.textContent=MATN[v];
-    npill.classList.add('show-mat');
-    clearTimeout(matTimer);
-    matTimer=setTimeout(()=>npill.classList.remove('show-mat'),1400);
-  }
-}
-try{const saved=localStorage.getItem('lacy-pill-mat');if(saved)setMat(saved,false)}catch(e){}
-mats.forEach(m=>m.addEventListener('click',()=>{
-  setMat(m.dataset.mat,true);
-  if(cur<0||cur===5)api.show(0);
-}));
-/* glyphs in the bento previews come from the demo's drawn stand-ins */
-try{document.querySelectorAll('.pv [data-ico]').forEach(e=>{const a=e.dataset.ico.split(' ');e.outerHTML=LacyNotch.icon(a[0],+a[1],a[2],a[3]||'semibold')})}catch(e){}
-if(window.LacyMotion)LacyMotion.init();
-}
-</script>
+<script src="assets/story.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/firstopen.js"></script>
+<script type="module" src="assets/meadow.js"></script>
 </body>
 </html>

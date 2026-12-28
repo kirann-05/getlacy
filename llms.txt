@@ -4,7 +4,7 @@
 
 ## Which Lacy to download
 
-- [Lacy 2.0](https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg): for MacBooks with a notch (MacBook Air M2 and later, 14" and 16" MacBook Pro) and the 2026 MacBook Pro.
+- [Lacy 2.1](https://github.com/kirann-05/lacy-releases/releases/latest/download/Lacy.dmg): for MacBooks with a notch (MacBook Air M2 and later, 14" and 16" MacBook Pro) and the 2026 MacBook Pro.
 - [Lacy 1.1](https://github.com/kirann-05/lacy-releases/releases/download/v1.1.4-7.2/Lacy.dmg): for every other Mac (Intel MacBooks, M1 MacBook Air, iMac, Mac mini, external displays). It draws its own pill under the menu bar.
 
 ## Features
@@ -21,10 +21,10 @@
 ## Good to know
 
 - Price: free. No account.
-- Privacy: the app collects nothing and has no analytics. Calendar and clipboard data stay on the Mac. It goes online to find album covers (Apple's music catalogue, Spotify, YouTube), for lyrics from LRCLIB if you turn them on, to send an Ask question to the AI you picked (its icon comes from Google), to download calendars you added by link, and to check GitHub for updates.
-- Performance: idles at 0.0% CPU and about 25 MB of memory.
+- Privacy: the app collects nothing and has no analytics. Calendar and clipboard data stay on the Mac. It goes online to find album covers (Apple's music catalogue, Spotify, YouTube), for lyrics from LRCLIB if you turn them on, to send an Ask question to the AI you picked (its icon comes from Google), to download calendars you added by link, for the weather from MET Norway if you pick a place (rounded to about 1 km; Apple looks up a typed city), and to check GitHub for updates.
+- Performance: idles at 0.0% CPU and about 40 MB of memory.
 - Full screen: the notch turns invisible over full-screen apps until you point at it.
-- First launch: Lacy isn't notarized by Apple yet. Press Done, then open System Settings, Privacy & Security, scroll to the bottom and press Open Anyway, twice. On macOS 14, right-click Lacy and choose Open instead.
+- First launch: Lacy isn't notarized by Apple yet. The first time, press Done, then open System Settings, choose Privacy & Security, scroll to the bottom and press Open Anyway, then Open Anyway again. On macOS 14 you can right-click Lacy and choose Open instead.
 - Updates arrive inside the app.
 
 ## Links

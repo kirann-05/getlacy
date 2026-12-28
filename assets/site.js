@@ -15,6 +15,24 @@ rows.forEach((x, k) => {
   if (fine) { b.addEventListener('pointerenter', () => { t = setTimeout(() => { if (cur !== k) api.show(k); }, 110); }); b.addEventListener('pointerleave', () => clearTimeout(t)); }
 });
 
+/* ---- New in Lacy 2.1: the app's own pictures. The pill takes each one's size, and a feature with several plays through them ---- */
+{
+  const scr = $('newscreen'), app = scr.querySelector('.app'), names = $$('#news li'), pics = [...app.children]; let row = 0, step = 0, t = 0, seen = false;
+  const fit = () => { const w = scr.clientWidth, k = w / (520 + 300 * Math.min(1, Math.max(0, (w - 350) / 630))); scr.style.setProperty('--nd-k', k.toFixed(4)); app.style.setProperty('--k', k.toFixed(4)); };   // the demo's own scale
+  const paint = () => {
+    const own = pics.filter((p) => +p.dataset.row === row), pic = own[step % own.length], v = pic.dataset.p.split(' ');
+    pics.forEach((p) => p.classList.toggle('on', p === pic)); ['--x', '--w', '--h', '--r'].forEach((n, i) => app.style.setProperty(n, v[i]));
+    clearTimeout(t); if (seen && !still) t = setTimeout(() => { step++; paint(); }, 3200);
+  };
+  const pick = (k) => { if (k === row) return; row = k; step = 0; names.forEach((x, i) => { x.classList.toggle('on', i === k); x.firstChild.setAttribute('aria-pressed', i === k); }); paint(); if (window.LacySound) LacySound.chime(); };
+  names.forEach((x, k) => {
+    const b = x.firstChild; let h = 0; b.addEventListener('click', () => pick(k));
+    if (fine) { b.addEventListener('pointerenter', () => { h = setTimeout(() => pick(k), 110); }); b.addEventListener('pointerleave', () => clearTimeout(h)); }
+  });
+  new ResizeObserver(fit).observe(scr); fit();
+  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; seen ? paint() : clearTimeout(t); }).observe(scr);
+}
+
 /* ---- the live pill at the top: it names the part you are in, and answers a download ---- */
 const pill = document.querySelector('.pill'), at = pill.querySelector('.at b'), ring = pill.querySelector('.ring'), small = matchMedia('(max-width:640px)');
 const SIZE = { rest: [186, 34, 118, 30], at: [236, 40, 134, 32], get: [272, 76, 226, 70], tm: [286, 34, 190, 30] };

@@ -132,6 +132,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #EE
 .menubar{--k:var(--nd-k,.9);position:absolute;left:0;right:0;top:0;z-index:1;height:calc(var(--k) * 33px);display:flex;align-items:center;justify-content:space-between;padding-inline:calc(var(--k) * 10px);
  font:500 12px/1 Inter,system-ui;font-size:calc(var(--k) * 13px);letter-spacing:-.08px;color:light-dark(rgba(0,0,0,.86),rgba(246,238,228,.92));background:light-dark(rgba(255,251,248,.5),rgba(23,21,26,.5));pointer-events:none;white-space:nowrap}
 .menubar .mb-l{display:flex;gap:calc(var(--k) * 19px)}.menubar b{font-weight:700}
+/* New in Lacy 2.1: the released app's own pictures, cut to the pill. site.js sizes the pill in pt, like the demo above it */
+.open.more{margin-top:clamp(84px,11vw,170px)}
+.app{position:absolute;top:0;left:calc(50% + var(--k)*var(--x)*1px);z-index:2;width:calc(var(--k)*var(--w)*1px);height:calc(var(--k)*var(--h)*1px);border-radius:0 0 calc(var(--k)*var(--r)*1px) calc(var(--k)*var(--r)*1px);background:#000;overflow:hidden;transition:left .5s var(--spring),width .5s var(--spring),height .5s var(--spring),border-radius .5s var(--out);box-shadow:0 calc(var(--k)*10px) calc(var(--k)*30px) calc(var(--k)*-8px) rgba(0,0,0,.45)}
+.app img{position:absolute;top:0;left:50%;translate:-50% 0;width:calc(var(--k)*var(--iw)*1px);max-width:none;height:auto;border-radius:0 0 calc(var(--k)*(var(--ir) + 3)*1px) calc(var(--k)*(var(--ir) + 3)*1px);opacity:0;transition:opacity .16s}
+.app img.on{opacity:1;transition:opacity .3s .16s}
+@media (prefers-reduced-motion:reduce){.app,.app img,.app img.on{transition:none}}
 /* the notch demo: notch.js draws it in pt on a stage scaled to the screen, and hides menu titles the pill's left ear would cover */
 .screen .nd{position:absolute;inset:0;z-index:2;pointer-events:none}
 .sheen{position:absolute;inset:-12% -20%;z-index:3;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 26%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05) 88%)}
@@ -176,30 +182,31 @@ details p{color:var(--soft);margin:2px 0 14px;max-width:62ch}
 .say{font-size:clamp(34px,5.6vw,80px);line-height:1.08}
 .lede{font-size:clamp(18px,1.6vw,21px)}
 /* sky */
-.sky{background:linear-gradient(var(--bg),light-dark(#F7E3DF,#2a2229) 14%,light-dark(#EECCD6,#3E2C38) 52%,light-dark(#E2B4C6,#5A4552));position:relative;padding-bottom:clamp(60px,7vw,110px)!important;overflow:visible;z-index:1}
+.sky{background:linear-gradient(var(--bg),light-dark(#F7E3DF,#2a2229) 14%,light-dark(#EECCD6,#3E2C38) 52%,light-dark(#E2B4C6,#5A4552));position:relative;padding-bottom:max(16vh,60px)!important;overflow:visible;z-index:1}
 .night-band.band{padding-top:calc(60svh + clamp(40px,6vw,90px))}
 .open{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:clamp(36px,5vw,84px);align-items:center;padding-left:max(5vw,calc((100vw - 1240px)/2 + 5vw));padding-right:clamp(24px,3vw,56px)}
 .open .mac{width:100%;max-width:1040px}
 .index h2{font-size:clamp(22px,1.9vw,27px);line-height:1.25;letter-spacing:-.01em;max-width:15em;color:var(--soft)}
-#list{list-style:none;margin:26px 0 0;padding:0;min-height:clamp(430px,34vw,500px)}
-#list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:5px 0;font:600 clamp(30px,2.9vw,42px)/1.12 Inter,system-ui;font-variation-settings:"opsz" 32;letter-spacing:-.025em;color:var(--head);opacity:.5;transition:opacity .25s,translate .5s var(--spring)}
-#list button:hover{opacity:.8}#list .on button{opacity:1}
-#list button:focus-visible{outline:3px solid #EE4F96;outline-offset:2px;border-radius:8px}
-#list div{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--out),opacity .25s}
-#list .on div{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s}
-#list p{overflow:hidden;color:var(--soft);font-size:17px;line-height:1.45;max-width:23em}
-#list .on p{padding:2px 0 12px}
+:is(#list,#news){list-style:none;margin:26px 0 0;padding:0;min-height:clamp(430px,34vw,500px)}
+:is(#list,#news) button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:5px 0;font:600 clamp(30px,2.9vw,42px)/1.12 Inter,system-ui;font-variation-settings:"opsz" 32;letter-spacing:-.025em;color:var(--head);opacity:.5;transition:opacity .25s,translate .5s var(--spring)}
+:is(#list,#news) button:hover{opacity:.8}:is(#list,#news) .on button{opacity:1}
+:is(#list,#news) button:focus-visible{outline:3px solid #EE4F96;outline-offset:2px;border-radius:8px}
+:is(#list,#news) div{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--out),opacity .25s}
+:is(#list,#news) .on div{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s}
+:is(#list,#news) p{overflow:hidden;color:var(--soft);font-size:17px;line-height:1.45;max-width:23em}
+:is(#list,#news) .on p{padding:2px 0 12px}
 @media (max-width:1000px){.open{grid-template-columns:minmax(0,1fr);gap:46px;padding-inline:max(5vw,18px)}.open .mac{order:-1}.index h2{max-width:none}
- #list{display:flex;flex-wrap:wrap;gap:4px 18px;min-height:0;margin-top:14px}#list li{display:contents}#list button{width:auto;min-height:44px;padding:4px 0;font-size:clamp(25px,4.4vw,38px)}
- #list div,#list .on div{display:none;order:1;flex-basis:100%;opacity:1}#list .on div{display:block;min-height:5.2em}#list p{max-width:34em}}
+ :is(#list,#news){display:flex;flex-wrap:wrap;gap:4px 18px;min-height:0;margin-top:14px}:is(#list,#news) li{display:contents}:is(#list,#news) button{width:auto;min-height:44px;padding:4px 0;font-size:clamp(25px,4.4vw,38px)}
+ :is(#list,#news) div,:is(#list,#news) .on div{display:none;order:1;flex-basis:100%;opacity:1}:is(#list,#news) .on div{display:block;min-height:5.2em}:is(#list,#news) p{max-width:34em}}
 
 .wall{background:#E2B4C6 url(meadow_day.jpg) center bottom/cover no-repeat}
 :root[data-theme=dark] .wall{background-image:url(meadow_night.jpg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background-image:url(meadow_night.jpg)}}
 .glass{background:light-dark(rgba(255,251,248,.66),rgba(23,21,26,.46))}
 /* the page opens onto the meadow again, down in the grass as the light goes */
+/* the meadow only shows through below the text: text on the grass was under 4.5:1 */
 .sky{background:none!important}
-.sky::before{content:"";position:absolute;inset:0 0 -24vh;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg),light-dark(#F7E3DF,#2a2229) 14%,light-dark(#EECCD6,#3E2C38) 52%,light-dark(#E2B4C6,#5A4552) calc(100% - 24vh));-webkit-mask:linear-gradient(#000 calc(100% - 58vh),transparent);mask:linear-gradient(#000 calc(100% - 58vh),transparent)}
+.sky::before{content:"";position:absolute;inset:0 0 -24vh;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg),light-dark(#F7E3DF,#2a2229) 14%,light-dark(#EECCD6,#3E2C38) 52%,light-dark(#E2B4C6,#5A4552) calc(100% - 24vh));-webkit-mask:linear-gradient(#000 calc(100% - 40vh),transparent);mask:linear-gradient(#000 calc(100% - 40vh),transparent)}
 .hush{position:relative;height:230vh;height:230svh;color:#FFFBF8;--head:#FFFBF8;--soft:rgba(255,251,248,.92)}
 .hold{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-start;padding-top:clamp(96px,17vh,190px)}
 .hush .wrap{width:100%}

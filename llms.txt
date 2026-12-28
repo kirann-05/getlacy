@@ -16,6 +16,7 @@
 - Ask: type a quick question to an AI from the notch.
 - Pomodoro and a floating timer you can dock to the edge of the screen.
 - Pill Studio: choose Liquid Glass, clear glass or black, the tint and size, and what sits beside the notch; presets Minimal, Music, Deep Work and Maximal.
+- New in 2.1: join a call from the notch (Google Meet, Zoom, Teams, Webex, FaceTime); weather on Home (off until you pick a place); Fade out, which fades the music, pauses it and can put the Mac to sleep; your week in music on Sunday evening (off until turned on); finished downloads on the Shelf (off until turned on); left, right and case battery for AirPods; alerts from coding agents (Claude Code, Codex, Antigravity and Grok Build; off until turned on).
 - Volume and brightness HUDs, battery and AirPods alerts, a colour picker and other tools.
 
 ## Good to know
